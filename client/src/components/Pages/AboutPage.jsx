@@ -6,41 +6,37 @@ export default function AboutPage() {
   
   const teamMembers = [
     {
-      name: "Dr. Ananya Sharma",
-      role: "Chief AI Scientist",
-      bio: "PhD in Computational Linguistics from MIT. 10+ years in emotion recognition research. Published 20+ papers on sentiment analysis.",
+      name: "Sundram Kumar",
+      role: "Lead UI /UX Designer",
+      bio: "Passionate about crafting intuitive user experiences. 10 years designing for top tech firms, now focused on making emotional AI accessible and engaging.",
       avatar: "👩‍🔬",
       color: "from-pink-500 to-rose-500"
     },
     {
-      name: "Rohan Mehta",
-      role: "CEO & Founder",
-      bio: "Former Head of CX at TechCorp. Built customer experience platforms serving 2M+ users. Passionate about emotional intelligence in business.",
+      name: "Himanshu Shekher",
+      role: "Frontend Developer",
+      bio: "React wizard with a knack for performance optimization. Built scalable web apps for Fortune 500 companies before joining VoiceBloom to revolutionize emotional AI interfaces.",
       avatar: "👨‍💼",
       color: "from-blue-500 to-cyan-500"
     },
     {
-      name: "Priya Verma",
-      role: "Head of Psychology",
-      bio: "Clinical Psychologist turned AI Researcher. Bridges the gap between human emotions and machine understanding. 8 years in cross-cultural emotion studies.",
-      avatar: "🧠",
-      color: "from-purple-500 to-violet-500"
+      name: "Himanshu Shekher",
+      role: "Backend Developer",
+      bio: "Expert in building robust, scalable backend systems. Former AWS solutions architect with deep experience in real-time data processing and AI integrations.",
+      avatar: "🛠️",
+      color: "from-amber-500 to-orange-500"
+  
+      
     },
-    {
-      name: "Arjun Patel",
-      role: "CTO",
-      bio: "Ex-Google AI engineer. Built scalable voice processing systems for millions of concurrent users. Expert in real-time audio analysis.",
-      avatar: "👨‍💻",
-      color: "from-emerald-500 to-teal-500"
-    }
+    
   ];
 
   const milestones = [
-    { year: "2020", title: "Founded", desc: "Started with a vision to humanize AI communication" },
-    { year: "2021", title: "First Prototype", desc: "Built initial emotion detection algorithms with 85% accuracy" },
-    { year: "2022", title: "Series A Funding", desc: "Raised $5M to scale platform development" },
-    { year: "2023", title: "Platform Launch", desc: "Released VoiceBloom AI to public with 50+ enterprise clients" },
-    { year: "2024", title: "AI Breakthrough", desc: "Achieved 94% accuracy across 50+ languages" }
+    { year: "2025 ", title: "Started", desc: "Started with a vision to humanize AI communication" },
+    { year: "2025", title: "First Prototype", desc: "Built initial emotion detection algorithms with 85% accuracy" },
+    { year: "2025", title: " Mentorship", desc: "Gained Mentorship with multiple faculties." },
+    { year: "2025", title: "Platform Launch", desc: "Released VoiceBloom AI to public with 50+ enterprise clients" },
+    { year: "2025", title: "AI Breakthrough", desc: "Achieved 94% accuracy across 20+ languages" }
   ];
 
   const values = [
@@ -93,20 +89,7 @@ export default function AboutPage() {
             Today, we're transforming how businesses connect with emotions.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link
-              to="/signup"
-              className="px-8 py-4 bg-gradient-to-r from-pink-500 to-rose-500 text-white rounded-xl hover:rounded-2xl transition-all duration-300 hover:scale-105 font-semibold shadow-lg hover:shadow-xl"
-            >
-              Join Our Mission
-            </Link>
-            <Link
-              to="/contact"
-              className="px-8 py-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl hover:rounded-2xl transition-all duration-300 hover:scale-105 font-semibold shadow-lg hover:shadow-xl"
-            >
-              Contact Our Team
-            </Link>
-          </div>
+          
         </div>
       </section>
 
@@ -209,7 +192,7 @@ export default function AboutPage() {
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
             {teamMembers.map((member, index) => (
               <div
                 key={index}

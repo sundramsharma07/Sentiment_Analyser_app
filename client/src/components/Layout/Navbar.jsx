@@ -48,12 +48,7 @@ export default function Navbar() {
                 <NavLink to="/login" className="text-gray-700 hover:text-pink-600 transition-colors duration-200">
                   Login
                 </NavLink>
-                <NavLink 
-                  to="/signup" 
-                  className="px-4 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors duration-200"
-                >
-                  Sign Up
-                </NavLink>
+                
               </div>
             </SignedOut>
 
@@ -137,13 +132,7 @@ export default function Navbar() {
                   >
                     <div className="px-3 py-2">Login</div>
                   </NavLink>
-                  <NavLink 
-                    to="/signup" 
-                    className="block px-3 py-2 bg-pink-500 text-white rounded-lg hover:bg-pink-600 transition-colors duration-200 text-center"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Sign Up
-                  </NavLink>
+                  
                 </div>
               </SignedOut>
 

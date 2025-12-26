@@ -133,7 +133,7 @@ export default function FeaturesPage() {
             
             <div className="text-center">
               <div className="text-5xl font-bold bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent mb-4">
-                50+
+                20+
               </div>
               <div className="text-xl font-semibold mb-2">Languages Supported</div>
               <div className="text-gray-300">Global coverage with multi-language support</div>
@@ -143,26 +143,11 @@ export default function FeaturesPage() {
 
         {/* CTA Section */}
         <div className="text-center">
-          <h2 className="text-4xl font-bold text-gray-900 mb-6">
-            Ready to Experience These Features?
-          </h2>
-          <p className="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
-            Join thousands of teams who trust our platform for their emotional intelligence needs.
-          </p>
+          
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <a
-              href="/signup"
-              className="px-10 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-xl hover:rounded-2xl transition-all duration-300 hover:scale-105 font-bold text-lg shadow-xl hover:shadow-2xl"
-            >
-              Start Free Trial
-            </a>
-            <a
-              href="/demo"
-              className="px-10 py-4 bg-white border-2 border-gray-300 text-gray-700 rounded-xl hover:rounded-2xl transition-all duration-300 hover:scale-105 font-semibold text-lg shadow-lg hover:shadow-xl"
-            >
-              Schedule a Demo
-            </a>
+            
+            
           </div>
         </div>
       </div>

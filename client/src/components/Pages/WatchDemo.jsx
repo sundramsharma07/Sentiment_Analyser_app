@@ -165,22 +165,12 @@ const WatchDemo = () => {
       <div className="sticky top-0 z-40 bg-white/80 backdrop-blur-lg border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-              <Mic className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="font-bold text-gray-800">VoiceBloom AI</div>
-              <div className="text-sm text-gray-500">Live Demo</div>
-            </div>
+            
+            
           </Link>
           
           <div className="flex items-center gap-4">
-            <Link
-              to="/signup"
-              className="px-6 py-2 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-semibold hover:shadow-lg transition-shadow"
-            >
-              Try Free
-            </Link>
+            
             <Link
               to="/"
               className="px-4 py-2 text-gray-600 hover:text-gray-800"
@@ -680,20 +670,7 @@ const WatchDemo = () => {
                 <p className="text-gray-600 mb-6">
                   Start analyzing conversations with emotional intelligence today.
                 </p>
-                <div className="space-y-3">
-                  <Link
-                    to="/signup"
-                    className="block w-full py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-lg font-semibold hover:shadow-lg transition-shadow"
-                  >
-                    Start Free Trial
-                  </Link>
-                  <Link
-                    to="/pricing"
-                    className="block w-full py-3 border-2 border-blue-200 text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
-                  >
-                    View Pricing
-                  </Link>
-                </div>
+                
               </div>
             </div>
           </div>

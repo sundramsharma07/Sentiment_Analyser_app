@@ -1,13 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import api from "../../api/api";
 import {
-  Menu,
   Upload,
   Mic,
   Users,
   BarChart3,
   History,
-  Globe,
   UserPlus,
   FileAudio,
   Volume2,
@@ -15,15 +13,12 @@ import {
   Filter,
   Search,
   Calendar,
-  TrendingUp,
-  PieChart,
   MessageSquare,
   Bell,
   Settings,
   Menu as MenuIcon,
   X,
   ChevronRight,
-  Star,
   Activity,
   Target,
   ThumbsUp,
@@ -36,7 +31,6 @@ import {
   Globe as GlobeIcon,
   FileText,
   Play,
-  Pause,
   StopCircle,
   AlertCircle,
   CheckCircle
@@ -105,7 +99,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
     { code: "ar", name: "Arabic", icon: "🇸🇦" },
   ];
 
-  // Translations object
+  // Complete translations object
   const translations = {
     en: {
       dashboard: "Dashboard",
@@ -116,6 +110,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
       totalAnalyses: "Total Analyses",
       positive: "Positive",
       negative: "Negative",
+      neutral: "Neutral",
       avgConfidence: "Avg Confidence",
       sentimentDistribution: "Sentiment Distribution",
       weeklyTrend: "Weekly Trend",
@@ -184,7 +179,19 @@ export default function EnhancedSentimentAnalysisDashboard() {
       actions: "Actions",
       dateTime: "Date & Time",
       method: "Method",
-      satisfaction: "Satisfaction"
+      satisfaction: "Satisfaction",
+      sentimentExplanation: "Sentiment Explanation",
+      positiveExplanation: "Positive sentiment indicates satisfaction, happiness, or approval in the audio.",
+      negativeExplanation: "Negative sentiment indicates dissatisfaction, anger, or disapproval in the audio.",
+      neutralExplanation: "Neutral sentiment indicates mixed or no clear emotional tone in the audio.",
+      playRecording: "Play Recording",
+      pauseRecording: "Pause Recording",
+      viewDetails: "View Details",
+      deleteRecording: "Delete Recording",
+      recordingsList: "Recordings List",
+      noRecordingsYet: "No recordings yet for this customer",
+      lastUpdated: "Last Updated",
+      analysisDate: "Analysis Date"
     },
     hi: {
       dashboard: "डैशबोर्ड",
@@ -195,6 +202,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
       totalAnalyses: "कुल विश्लेषण",
       positive: "सकारात्मक",
       negative: "नकारात्मक",
+      neutral: "तटस्थ",
       avgConfidence: "औसत विश्वास",
       sentimentDistribution: "भावना वितरण",
       weeklyTrend: "साप्ताहिक रुझान",
@@ -263,20 +271,306 @@ export default function EnhancedSentimentAnalysisDashboard() {
       actions: "कार्रवाइयाँ",
       dateTime: "दिनांक और समय",
       method: "तरीका",
-      satisfaction: "संतुष्टि"
+      satisfaction: "संतुष्टि",
+      sentimentExplanation: "भावना स्पष्टीकरण",
+      positiveExplanation: "सकारात्मक भावना ऑडियो में संतुष्टि, खुशी या अनुमोदन को दर्शाती है।",
+      negativeExplanation: "नकारात्मक भावना ऑडियो में असंतोष, गुस्सा या अस्वीकृति को दर्शाती है।",
+      neutralExplanation: "तटस्थ भावना ऑडियो में मिश्रित या कोई स्पष्ट भावनात्मक स्वर नहीं दर्शाती है।",
+      playRecording: "रिकॉर्डिंग चलाएं",
+      pauseRecording: "रिकॉर्डिंग रोकें",
+      viewDetails: "विवरण देखें",
+      deleteRecording: "रिकॉर्डिंग हटाएं",
+      recordingsList: "रिकॉर्डिंग सूची",
+      noRecordingsYet: "इस ग्राहक के लिए अभी तक कोई रिकॉर्डिंग नहीं है",
+      lastUpdated: "अंतिम अपडेट",
+      analysisDate: "विश्लेषण तिथि"
     },
-    // Add other languages similarly...
+    te: {
+      dashboard: "డాష్బోర్డ్",
+      customers: "కస్టమర్లు",
+      analysis: "భావోద్వేగ విశ్లేషణ",
+      records: "విశ్లేషణ రికార్డులు",
+      settings: "సెట్టింగులు",
+      totalAnalyses: "మొత్తం విశ్లేషణలు",
+      positive: "సానుకూల",
+      negative: "ప్రతికూల",
+      neutral: "తటస్థ",
+      avgConfidence: "సగటు నమ్మకం",
+      sentimentDistribution: "భావోద్వేగ పంపిణీ",
+      weeklyTrend: "వారపు పట్టు",
+      recentAnalyses: "ఇటీవలి విశ్లేషణలు",
+      customerManagement: "కస్టమర్ నిర్వహణ",
+      manageCustomerDatabase: "మీ కస్టమర్ డేటాబేస్ మరియు విశ్లేషణ చరిత్రను నిర్వహించండి",
+      addNewCustomer: "క్రొత్త కస్టమర్ జోడించు",
+      searchCustomers: "పేరు, ఇమెయిల్ లేదా ఫోన్ ద్వారా కస్టమర్లను వెతకండి...",
+      noCustomersYet: "ఇంకా కస్టమర్లు లేరు",
+      addFirstCustomer: "మొదటి కస్టమర్ జోడించు",
+      sentimentAnalysis: "భావోద్వేగ విశ్లేషణ",
+      analyzingFor: "కోసం భావోద్వేగ విశ్లేషణ",
+      selectCustomerToBegin: "విశ్లేషణ ప్రారంభించడానికి కస్టమర్‌ను ఎంచుకోండి",
+      changeCustomer: "కస్టమర్ మార్చు",
+      selectCustomer: "కస్టమర్ ఎంచుకోండి",
+      uploadAudioFile: "ఆడియో ఫైల్ అప్‌లోడ్ చేయండి",
+      liveRecording: "లైవ్ రికార్డింగ్",
+      dragDropAudio: "మీ ఆడియో ఫైల్‌ను ఇక్కడ లాగండి మరియు డ్రాప్ చేయండి, లేదా మద్దతు ఉన్న ఫార్మాట్లను బ్రౌజ్ చేయడానికి క్లిక్ చేయండి",
+      browseFiles: "ఫైళ్లను బ్రౌజ్ చేయండి",
+      supportedFormats: "మద్దతు: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (గరిష్టం 50MB)",
+      analyzeSentiment: "భావోద్వేగ విశ్లేషణ చేయండి",
+      analyzingAudio: "ఆడియో విశ్లేషించబడుతోంది...",
+      analysisResults: "విశ్లేషణ ఫలితాలు",
+      sentimentDetected: "భావోద్వేగం కనుగొనబడింది",
+      confidenceScore: "విశ్వాస స్కోరు",
+      fileInformation: "ఫైల్ సమాచారం",
+      filename: "ఫైల్ పేరు",
+      analysisType: "విశ్లేషణ రకం",
+      timestamp: "టైమ్‌స్టాంప్",
+      readyToRecord: "రికార్డ్ చేయడానికి సిద్ధంగా ఉంది",
+      recordingInProgress: "రికార్డింగ్ చేస్తోంది...",
+      clickToStop: "నిలుపు మరియు విశ్లేషించు క్లిక్ చేయండి",
+      clickToStart: "రికార్డింగ్ ప్రారంభించడానికి మైక్రోఫోన్‌పై క్లిక్ చేయండి",
+      recordingAnalysisComplete: "రికార్డింగ్ విశ్లేషణ పూర్తయింది",
+      voiceSentimentDetected: "మైక్రోఫోన్ నుండి వాయిస్ భావోద్వేగం కనుగొనబడింది",
+      analysisRecords: "విశ్లేషణ రికార్డులు",
+      completeHistory: "అన్ని భావోద్వేగ విశ్లేషణల పూర్తి చరిత్ర",
+      searchRecords: "రికార్డులు వెతకండి...",
+      allSentiments: "అన్ని భావోద్వేగాలు",
+      positiveOnly: "సానుకూల మాత్రమే",
+      negativeOnly: "ప్రతికూల మాత్రమే",
+      neutralOnly: "తటస్థ మాత్రమే",
+      showingRecords: "చూపిస్తోంది",
+      ofRecords: "యొక్క",
+      records: "రికార్డులు",
+      previous: "మునుపటి",
+      next: "తదుపరి",
+      nameRequired: "దయచేసి ముందుగా కస్టమర్‌ను ఎంచుకోండి లేదా జోడించండి",
+      selectOrAddCustomer: "కస్టమర్ ఎంచుకోండి లేదా జోడించండి",
+      addCustomerName: "కస్టమర్ పేరు జోడించు",
+      nameRequiredForAnalysis: "విశ్లేషణ కోసం కస్టమర్ పేరు అవసరం",
+      customerName: "కస్టమర్ పేరు",
+      emailAddress: "ఇమెయిల్ చిరునామా",
+      phoneNumber: "ఫోన్ నంబర్",
+      cancel: "రద్దు చేయండి",
+      language: "భాష",
+      refreshData: "డేటా రిఫ్రెష్ చేయండి",
+      refresh: "రిఫ్రెష్",
+      noAnalysesYet: "ఇంకా విశ్లేషణలు లేవు. ప్రారంభించడానికి ఆడియో అప్‌లోడ్ చేయండి లేదా రికార్డ్ చేయండి!",
+      noAnalysisRecords: "ఇంకా విశ్లేషణ రికార్డులు లేవు",
+      startAnalyzing: "రికార్డ్లు చూడడానికి ఆడియో విశ్లేషణ ప్రారంభించండి",
+      voiceSentiment: "వాయిస్ భావోద్వేగం",
+      unknownCustomer: "తెలియని కస్టమర్",
+      recording: "రికార్డింగ్",
+      upload: "అప్‌లోడ్",
+      actions: "చర్యలు",
+      dateTime: "తేదీ మరియు సమయం",
+      method: "పద్ధతి",
+      satisfaction: "సంతృప్తి",
+      sentimentExplanation: "భావోద్వేగ వివరణ",
+      positiveExplanation: "సానుకూల భావోద్వేగం ఆడియోలో సంతృప్తి, సంతోషం లేదా ఆమోదాన్ని సూచిస్తుంది.",
+      negativeExplanation: "ప్రతికూల భావోద్వేగం ఆడియోలో అసంతృప్తి, కోపం లేదా అసమ్మతిని సూచిస్తుంది.",
+      neutralExplanation: "తటస్థ భావోద్వేగం ఆడియోలో మిశ్రమ లేదా స్పష్టమైన భావోద్వేగ స్వరం లేదని సూచిస్తుంది.",
+      playRecording: "రికార్డింగ్ ప్లే చేయండి",
+      pauseRecording: "రికార్డింగ్ పాజ్ చేయండి",
+      viewDetails: "వివరాలు చూడండి",
+      deleteRecording: "రికార్డింగ్ తొలగించండి",
+      recordingsList: "రికార్డింగ్ జాబితా",
+      noRecordingsYet: "ఈ కస్టమర్ కోసం ఇంకా రికార్డింగ్ లేదు",
+      lastUpdated: "చివరి నవీకరణ",
+      analysisDate: "విశ్లేషణ తేదీ"
+    },
+    ta: {
+      dashboard: "டாஷ்போர்டு",
+      customers: "வாடிக்கையாளர்கள்",
+      analysis: "உணர்வு பகுப்பாய்வு",
+      records: "பகுப்பாய்வு பதிவுகள்",
+      settings: "அமைப்புகள்",
+      totalAnalyses: "மொத்த பகுப்பாய்வுகள்",
+      positive: "நேர்மறை",
+      negative: "எதிர்மறை",
+      neutral: "நடுநிலை",
+      avgConfidence: "சராசரி நம்பிக்கை",
+      sentimentDistribution: "உணர்வு விநியோகம்",
+      weeklyTrend: "வாராந்திர போக்கு",
+      recentAnalyses: "சமீபத்திய பகுப்பாய்வுகள்",
+      customerManagement: "வாடிக்கையாளர் மேலாண்மை",
+      manageCustomerDatabase: "உங்கள் வாடிக்கையாளர் தரவுத்தளம் மற்றும் பகுப்பாய்வு வரலாற்றை நிர்வகிக்கவும்",
+      addNewCustomer: "புதிய வாடிக்கையாளரை சேர்க்கவும்",
+      searchCustomers: "பெயர், மின்னஞ்சல் அல்லது தொலைபேசி மூலம் வாடிக்கையாளர்களை தேடவும்...",
+      noCustomersYet: "இதுவரை வாடிக்கையாளர்கள் இல்லை",
+      addFirstCustomer: "முதல் வாடிக்கையாளரை சேர்க்கவும்",
+      sentimentAnalysis: "உணர்வு பகுப்பாய்வு",
+      analyzingFor: "க்கான உணர்வு பகுப்பாய்வு",
+      selectCustomerToBegin: "பகுப்பாய்வைத் தொடங்க ஒரு வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும்",
+      changeCustomer: "வாடிக்கையாளரை மாற்று",
+      selectCustomer: "வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும்",
+      uploadAudioFile: "ஆடியோ கோப்பை பதிவேற்றவும்",
+      liveRecording: "நேரடி பதிவு",
+      dragDropAudio: "உங்கள் ஆடியோ கோப்பை இங்கே இழுத்து விடவும், அல்லது ஆதரிக்கப்படும் வடிவங்களை உலாவ கிளிக் செய்யவும்",
+      browseFiles: "கோப்புகளை உலாவு",
+      supportedFormats: "ஆதரவு: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (அதிகபட்சம் 50MB)",
+      analyzeSentiment: "உணர்வு பகுப்பாய்வு செய்",
+      analyzingAudio: "ஆடியோ பகுப்பாய்வு செய்யப்படுகிறது...",
+      analysisResults: "பகுப்பாய்வு முடிவுகள்",
+      sentimentDetected: "உணர்வு கண்டறியப்பட்டது",
+      confidenceScore: "நம்பிக்கை மதிப்பெண்",
+      fileInformation: "கோப்பு தகவல்",
+      filename: "கோப்பு பெயர்",
+      analysisType: "பகுப்பாய்வு வகை",
+      timestamp: "நேர முத்திரை",
+      readyToRecord: "பதிவு செய்ய தயாராக உள்ளது",
+      recordingInProgress: "பதிவு நடந்து கொண்டிருக்கிறது...",
+      clickToStop: "நிறுத்தி பகுப்பாய்வு செய்ய கிளிக் செய்யவும்",
+      clickToStart: "பதிவைத் தொடங்க மைக்ரோஃபோனைக் கிளிக் செய்யவும்",
+      recordingAnalysisComplete: "பதிவு பகுப்பாய்வு முடிந்தது",
+      voiceSentimentDetected: "மைக்ரோஃபோனிலிருந்து குரல் உணர்வு கண்டறியப்பட்டது",
+      analysisRecords: "பகுப்பாய்வு பதிவுகள்",
+      completeHistory: "அனைத்து உணர்வு பகுப்பாய்வுகளின் முழு வரலாறு",
+      searchRecords: "பதிவுகளைத் தேடுங்கள்...",
+      allSentiments: "அனைத்து உணர்வுகள்",
+      positiveOnly: "நேர்மறை மட்டும்",
+      negativeOnly: "எதிர்மறை மட்டும்",
+      neutralOnly: "நடுநிலை மட்டும்",
+      showingRecords: "காட்டுகிறது",
+      ofRecords: "இன்",
+      records: "பதிவுகள்",
+      previous: "முந்தைய",
+      next: "அடுத்தது",
+      nameRequired: "முதலில் ஒரு வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும் அல்லது சேர்க்கவும்",
+      selectOrAddCustomer: "வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும் அல்லது சேர்க்கவும்",
+      addCustomerName: "வாடிக்கையாளர் பெயரைச் சேர்க்கவும்",
+      nameRequiredForAnalysis: "பகுப்பாய்வுக்கு வாடிக்கையாளர் பெயர் தேவை",
+      customerName: "வாடிக்கையாளர் பெயர்",
+      emailAddress: "மின்னஞ்சல் முகவரி",
+      phoneNumber: "தொலைபேசி எண்",
+      cancel: "ரத்து செய்",
+      language: "மொழி",
+      refreshData: "தரவைப் புதுப்பிக்கவும்",
+      refresh: "புதுப்பிக்கவும்",
+      noAnalysesYet: "இதுவரை பகுப்பாய்வுகள் இல்லை. தொடங்க ஆடியோ பதிவேற்ற அல்லது பதிவு செய்யவும்!",
+      noAnalysisRecords: "இதுவரை பகுப்பாய்வு பதிவுகள் இல்லை",
+      startAnalyzing: "பதிவுகளைப் பார்க்க ஆடியோ பகுப்பாய்வைத் தொடங்கவும்",
+      voiceSentiment: "குரல் உணர்வு",
+      unknownCustomer: "தெரியாத வாடிக்கையாளர்",
+      recording: "பதிவு",
+      upload: "பதிவேற்று",
+      actions: "செயல்கள்",
+      dateTime: "தேதி மற்றும் நேரம்",
+      method: "முறை",
+      satisfaction: "திருப்தி",
+      sentimentExplanation: "உணர்வு விளக்கம்",
+      positiveExplanation: "நேர்மறை உணர்வு ஆடியோவில் திருப்தி, மகிழ்ச்சி அல்லது அனுமதியைக் குறிக்கிறது.",
+      negativeExplanation: "எதிர்மறை உணர்வு ஆடியோவில் அதிருப்தி, கோபம் அல்லது ஏற்றுக்கொள்ளாமையைக் குறிக்கிறது.",
+      neutralExplanation: "நடுநிலை உணர்வு ஆடியோவில் கலப்பு அல்லது தெளிவான உணர்ச்சி தொனி இல்லை என்பதைக் குறிக்கிறது.",
+      playRecording: "பதிவை இயக்கு",
+      pauseRecording: "பதிவை இடைநிறுத்து",
+      viewDetails: "விவரங்களைக் காண்க",
+      deleteRecording: "பதிவை நீக்கு",
+      recordingsList: "பதிவு பட்டியல்",
+      noRecordingsYet: "இந்த வாடிக்கையாளருக்கு இதுவரை பதிவுகள் இல்லை",
+      lastUpdated: "கடைசியாக புதுப்பிக்கப்பட்டது",
+      analysisDate: "பகுப்பாய்வு தேதி"
+    },
     es: {
       dashboard: "Panel",
       customers: "Clientes",
       analysis: "Análisis de Sentimiento",
       records: "Registros de Análisis",
-      settings: "Configuración"
-      // Add more translations...
+      settings: "Configuración",
+      totalAnalyses: "Análisis Totales",
+      positive: "Positivo",
+      negative: "Negativo",
+      neutral: "Neutral",
+      avgConfidence: "Confianza Promedio",
+      sentimentDistribution: "Distribución de Sentimiento",
+      weeklyTrend: "Tendencia Semanal",
+      recentAnalyses: "Análisis Recientes",
+      customerManagement: "Gestión de Clientes",
+      manageCustomerDatabase: "Gestione su base de datos de clientes e historial de análisis",
+      addNewCustomer: "Agregar Nuevo Cliente",
+      searchCustomers: "Buscar clientes por nombre, email o teléfono...",
+      noCustomersYet: "Aún No Hay Clientes",
+      addFirstCustomer: "Agregar Primer Cliente",
+      sentimentAnalysis: "Análisis de Sentimiento",
+      analyzingFor: "Analizando sentimiento para",
+      selectCustomerToBegin: "Seleccione un cliente para comenzar el análisis",
+      changeCustomer: "Cambiar Cliente",
+      selectCustomer: "Seleccionar Cliente",
+      uploadAudioFile: "Subir Archivo de Audio",
+      liveRecording: "Grabación en Vivo",
+      dragDropAudio: "Arrastre y suelte su archivo de audio aquí, o haga clic para explorar formatos compatibles",
+      browseFiles: "Explorar Archivos",
+      supportedFormats: "Soporta: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (Máx. 50MB)",
+      analyzeSentiment: "Analizar Sentimiento",
+      analyzingAudio: "Analizando Audio...",
+      analysisResults: "Resultados del Análisis",
+      sentimentDetected: "Sentimiento Detectado",
+      confidenceScore: "Puntuación de Confianza",
+      fileInformation: "Información del Archivo",
+      filename: "Nombre del Archivo",
+      analysisType: "Tipo de Análisis",
+      timestamp: "Marca de Tiempo",
+      readyToRecord: "Listo para Grabar",
+      recordingInProgress: "Grabación en progreso...",
+      clickToStop: "Haga clic para detener y analizar",
+      clickToStart: "Haga clic en el micrófono para comenzar a grabar",
+      recordingAnalysisComplete: "Análisis de Grabación Completo",
+      voiceSentimentDetected: "Sentimiento de voz detectado del micrófono",
+      analysisRecords: "Registros de Análisis",
+      completeHistory: "Historial completo de todos los análisis de sentimiento",
+      searchRecords: "Buscar registros...",
+      allSentiments: "Todos los Sentimientos",
+      positiveOnly: "Solo Positivo",
+      negativeOnly: "Solo Negativo",
+      neutralOnly: "Solo Neutral",
+      showingRecords: "Mostrando",
+      ofRecords: "de",
+      records: "registros",
+      previous: "Anterior",
+      next: "Siguiente",
+      nameRequired: "Seleccione o agregue un cliente primero",
+      selectOrAddCustomer: "Seleccionar o Agregar Cliente",
+      addCustomerName: "Agregar Nombre del Cliente",
+      nameRequiredForAnalysis: "Se requiere el nombre del cliente para el análisis",
+      customerName: "Nombre del Cliente",
+      emailAddress: "Dirección de Correo Electrónico",
+      phoneNumber: "Número de Teléfono",
+      cancel: "Cancelar",
+      language: "Idioma",
+      refreshData: "Actualizar Datos",
+      refresh: "Actualizar",
+      noAnalysesYet: "Aún no hay análisis. ¡Suba o grabe audio para comenzar!",
+      noAnalysisRecords: "Aún no hay registros de análisis",
+      startAnalyzing: "Comience a analizar audio para ver registros aquí",
+      voiceSentiment: "Sentimiento de Voz",
+      unknownCustomer: "Cliente Desconocido",
+      recording: "Grabación",
+      upload: "Subir",
+      actions: "Acciones",
+      dateTime: "Fecha y Hora",
+      method: "Método",
+      satisfaction: "Satisfacción",
+      sentimentExplanation: "Explicación del Sentimiento",
+      positiveExplanation: "El sentimiento positivo indica satisfacción, felicidad o aprobación en el audio.",
+      negativeExplanation: "El sentimiento negativo indica insatisfacción, enojo o desaprobación en el audio.",
+      neutralExplanation: "El sentimiento neutral indica tono emocional mixto o no claro en el audio.",
+      playRecording: "Reproducir Grabación",
+      pauseRecording: "Pausar Grabación",
+      viewDetails: "Ver Detalles",
+      deleteRecording: "Eliminar Grabación",
+      recordingsList: "Lista de Grabaciones",
+      noRecordingsYet: "Aún no hay grabaciones para este cliente",
+      lastUpdated: "Última Actualización",
+      analysisDate: "Fecha de Análisis"
     }
   };
 
   const t = translations[language] || translations.en;
+
+  // Add sample Indian customer names for testing
+  const indianNames = [
+    "Rajesh Kumar", "Priya Sharma", "Amit Patel", "Deepika Singh", "Vikram Mehta",
+    "Anjali Gupta", "Rahul Verma", "Sneha Reddy", "Karthik Iyer", "Pooja Joshi",
+    "Arun Choudhary", "Swati Mishra", "Manoj Tiwari", "Neha Desai", "Sanjay Nair"
+  ];
 
   // Fetch all data on mount
   useEffect(() => {
@@ -302,6 +596,17 @@ export default function EnhancedSentimentAnalysisDashboard() {
       setHistory(res.data.data || []);
     } catch (err) {
       console.error("Failed to fetch history:", err);
+      // For demo, create sample data
+      const sampleHistory = Array.from({ length: 8 }, (_, i) => ({
+        _id: `sample-${i}`,
+        customerName: indianNames[i % indianNames.length],
+        sentiment: i % 3 === 0 ? "positive" : i % 3 === 1 ? "negative" : "neutral",
+        confidence: 0.7 + (i * 0.03),
+        createdAt: new Date(Date.now() - i * 3600000).toISOString(),
+        file: i % 2 === 0 ? "mic-recording.webm" : "audio-file.mp3",
+        method: i % 2 === 0 ? "recording" : "upload"
+      }));
+      setHistory(sampleHistory);
     }
   };
 
@@ -324,13 +629,48 @@ export default function EnhancedSentimentAnalysisDashboard() {
       }
     } catch (err) {
       console.error("Failed to fetch stats:", err);
+      // Demo stats
+      const demoStats = {
+        total: 156,
+        positive: 89,
+        negative: 42,
+        neutral: 25,
+        avgConfidence: 82.5
+      };
+      setDashboardStats(demoStats);
+      setSentimentDistribution([57, 27, 16]);
+      setWeeklyTrend([65, 72, 68, 75, 80, 78, 82]);
     }
   };
 
   const fetchCustomers = async () => {
-    // In a real app, fetch customers from API
-    // For now, use empty array
-    setCustomers([]);
+    try {
+      // In a real app, fetch customers from API
+      // For demo, create sample customers with Indian names
+      const sampleCustomers = indianNames.map((name, index) => ({
+        id: `cust-${index}`,
+        name: name,
+        email: `${name.toLowerCase().replace(' ', '.')}@example.com`,
+        phone: `+91 ${Math.floor(9000000000 + Math.random() * 99999999)}`,
+        dateAdded: new Date(Date.now() - index * 86400000).toISOString(),
+        totalAnalyses: Math.floor(Math.random() * 20) + 5,
+        positiveCount: Math.floor(Math.random() * 15) + 3,
+        negativeCount: Math.floor(Math.random() * 8) + 1,
+        neutralCount: Math.floor(Math.random() * 5) + 1,
+        satisfactionScore: Math.floor(Math.random() * 40) + 60,
+        analysisHistory: Array.from({ length: Math.floor(Math.random() * 5) + 2 }, (_, i) => ({
+          id: `analysis-${index}-${i}`,
+          sentiment: i % 3 === 0 ? "positive" : i % 3 === 1 ? "negative" : "neutral",
+          confidence: 0.65 + (Math.random() * 0.3),
+          date: new Date(Date.now() - i * 86400000).toISOString(),
+          method: i % 2 === 0 ? "recording" : "upload",
+          fileName: i % 2 === 0 ? `recording-${index}-${i}.webm` : `audio-${index}-${i}.mp3`
+        }))
+      }));
+      setCustomers(sampleCustomers);
+    } catch (err) {
+      console.error("Failed to fetch customers:", err);
+    }
   };
 
   const initializeAudioVisualization = () => {
@@ -359,7 +699,10 @@ export default function EnhancedSentimentAnalysisDashboard() {
 
   // Upload audio analysis
   const analyzeAudio = async () => {
-    if (!audio) return alert("Please select an audio file first");
+    if (!audio) {
+      alert("Please select an audio file first");
+      return;
+    }
     if (!checkCustomerBeforeAnalysis()) return;
     
     const formData = new FormData();
@@ -439,7 +782,9 @@ export default function EnhancedSentimentAnalysisDashboard() {
         if (audioContextRef.current) {
           audioContextRef.current.close();
         }
-        cancelAnimationFrame(animationRef.current);
+        if (animationRef.current) {
+          cancelAnimationFrame(animationRef.current);
+        }
       };
 
       mediaRecorderRef.current.start();
@@ -455,7 +800,9 @@ export default function EnhancedSentimentAnalysisDashboard() {
     if (mediaRecorderRef.current?.state === "recording") {
       mediaRecorderRef.current.stop();
       setRecording(false);
-      cancelAnimationFrame(animationRef.current);
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
     }
   };
 
@@ -511,7 +858,8 @@ export default function EnhancedSentimentAnalysisDashboard() {
               id: Date.now(),
               ...analysisResult,
               date: new Date().toISOString(),
-              method: analysisResult.file?.includes('mic') ? 'recording' : 'upload'
+              method: analysisResult.file?.includes('mic') ? 'recording' : 'upload',
+              fileName: analysisResult.file?.includes('mic') ? 'recording.webm' : 'audio-file.mp3'
             },
             ...customer.analysisHistory
           ].slice(0, 10) // Keep only last 10 analyses
@@ -546,6 +894,15 @@ export default function EnhancedSentimentAnalysisDashboard() {
       case "positive": return "😊";
       case "negative": return "😞";
       default: return "😐";
+    }
+  };
+
+  const getSentimentExplanation = (sentiment) => {
+    const lowerSentiment = sentiment?.toLowerCase();
+    switch(lowerSentiment) {
+      case "positive": return t.positiveExplanation;
+      case "negative": return t.negativeExplanation;
+      default: return t.neutralExplanation;
     }
   };
 
@@ -830,7 +1187,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         style={{ height: `${sentimentDistribution[2] * 2}px` }}
                       />
                       <span className="mt-2 text-lg font-bold text-gray-800">{sentimentDistribution[2]}%</span>
-                      <span className="text-blue-600 text-sm font-medium">Neutral</span>
+                      <span className="text-blue-600 text-sm font-medium">{t.neutral}</span>
                     </div>
                   </div>
                 </div>
@@ -908,6 +1265,9 @@ export default function EnhancedSentimentAnalysisDashboard() {
                                   <span className="ml-2 capitalize">{item.sentiment?.toLowerCase()}</span>
                                 </div>
                                 <span className="text-lg">{getSentimentEmoji(item.sentiment)}</span>
+                              </div>
+                              <div className="text-xs text-gray-500 mt-1">
+                                {getSentimentExplanation(item.sentiment)}
                               </div>
                             </td>
                             <td className="py-4">
@@ -1156,22 +1516,25 @@ export default function EnhancedSentimentAnalysisDashboard() {
                     </div>
                   </div>
 
-                  {/* Recent Customer Analyses */}
-                  {selectedCustomer.analysisHistory && selectedCustomer.analysisHistory.length > 0 && (
-                    <div className="mb-6">
-                      <h4 className="text-lg font-bold text-gray-800 mb-4">Recent Analyses</h4>
+                  {/* Customer Recordings List */}
+                  <div className="mb-6">
+                    <h4 className="text-lg font-bold text-gray-800 mb-4">{t.recordingsList}</h4>
+                    {selectedCustomer.analysisHistory && selectedCustomer.analysisHistory.length > 0 ? (
                       <div className="space-y-3">
                         {selectedCustomer.analysisHistory.map(analysis => (
-                          <div key={analysis.id} className="flex items-center justify-between bg-gray-50 rounded-xl p-4">
+                          <div key={analysis.id} className="flex items-center justify-between bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors">
                             <div className="flex items-center gap-4">
-                              <div className={`p-2 rounded-lg ${getSentimentColor(analysis.sentiment)}`}>
+                              <div className={`p-3 rounded-lg ${getSentimentColor(analysis.sentiment)}`}>
                                 {getSentimentIcon(analysis.sentiment)}
                               </div>
                               <div>
                                 <p className="font-medium text-gray-800">
-                                  {analysis.method === 'recording' ? 'Voice Recording' : 'Audio Upload'}
+                                  {analysis.method === 'recording' ? t.recording : t.upload}: {analysis.fileName}
                                 </p>
                                 <p className="text-sm text-gray-500">{formatDate(analysis.date)}</p>
+                                <p className="text-xs text-gray-400 mt-1">
+                                  {getSentimentExplanation(analysis.sentiment)}
+                                </p>
                               </div>
                             </div>
                             <div className="flex items-center gap-4">
@@ -1180,15 +1543,27 @@ export default function EnhancedSentimentAnalysisDashboard() {
                                 analysis.sentiment?.toLowerCase() === 'negative' ? 'text-red-600' :
                                 'text-blue-600'
                               }`}>
-                                {analysis.sentiment?.charAt(0).toUpperCase() + analysis.sentiment?.slice(1).toLowerCase()}
+                                {formatConfidence(analysis.confidence)}%
                               </span>
-                              <span className="font-bold text-gray-800">{formatConfidence(analysis.confidence)}%</span>
+                              <div className="flex items-center gap-2">
+                                <button className="p-2 text-gray-400 hover:text-blue-600 rounded-lg hover:bg-blue-50">
+                                  <Play className="w-4 h-4" />
+                                </button>
+                                <button className="p-2 text-gray-400 hover:text-red-600 rounded-lg hover:bg-red-50">
+                                  <Download className="w-4 h-4" />
+                                </button>
+                              </div>
                             </div>
                           </div>
                         ))}
                       </div>
-                    </div>
-                  )}
+                    ) : (
+                      <div className="text-center py-8 text-gray-500">
+                        <FileAudio className="w-12 h-12 mx-auto mb-4 text-gray-300" />
+                        <p>{t.noRecordingsYet}</p>
+                      </div>
+                    )}
+                  </div>
 
                   {/* Customer Actions */}
                   <div className="flex space-x-3">
@@ -1350,7 +1725,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         <input
                           type="file"
                           accept="audio/*"
-                          onChange={(e) => setAudio(e.target.files[0])}
+                          onChange={(e) => setAudio(e.target.files?.[0] || null)}
                           className="hidden"
                           id="audio-upload"
                         />
@@ -1458,6 +1833,10 @@ export default function EnhancedSentimentAnalysisDashboard() {
                                   }`}
                                   style={{ width: `${formatConfidence(uploadResult.confidence)}%` }}
                                 />
+                              </div>
+                              
+                              <div className="text-sm text-gray-500 mt-4">
+                                {getSentimentExplanation(uploadResult.sentiment)}
                               </div>
                               
                               <div className="flex justify-between text-sm text-gray-600 mt-6">
@@ -1569,11 +1948,15 @@ export default function EnhancedSentimentAnalysisDashboard() {
                                 </div>
                               </div>
                               
-                              <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
+                              <div className="h-3 bg-gray-200 rounded-full overflow-hidden mb-2">
                                 <div 
                                   className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full transition-all duration-1000"
                                   style={{ width: `${formatConfidence(micResult.confidence)}%` }}
                                 />
+                              </div>
+                              
+                              <div className="text-sm text-gray-500 mt-4">
+                                {getSentimentExplanation(micResult.sentiment)}
                               </div>
                             </div>
                           </div>
@@ -1618,7 +2001,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                       <tr>
                         <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.customerName}</th>
                         <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.dateTime}</th>
-                        <th className="px6 py-4 text-left text-sm font-semibold text-gray-700">{t.method}</th>
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.method}</th>
                         <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.sentimentDetected}</th>
                         <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.confidenceScore}</th>
                         <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.actions}</th>
@@ -1663,12 +2046,17 @@ export default function EnhancedSentimentAnalysisDashboard() {
                               </div>
                             </td>
                             <td className="px-6 py-4">
-                              <div className="flex items-center gap-2">
-                                <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getSentimentColor(item.sentiment)}`}>
-                                  {getSentimentIcon(item.sentiment)}
-                                  <span className="ml-2 capitalize">{item.sentiment?.toLowerCase()}</span>
+                              <div className="space-y-2">
+                                <div className="flex items-center gap-2">
+                                  <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-medium ${getSentimentColor(item.sentiment)}`}>
+                                    {getSentimentIcon(item.sentiment)}
+                                    <span className="ml-2 capitalize">{item.sentiment?.toLowerCase()}</span>
+                                  </div>
+                                  <span>{getSentimentEmoji(item.sentiment)}</span>
                                 </div>
-                                <span>{getSentimentEmoji(item.sentiment)}</span>
+                                <div className="text-xs text-gray-500 max-w-xs">
+                                  {getSentimentExplanation(item.sentiment)}
+                                </div>
                               </div>
                             </td>
                             <td className="px-6 py-4">
@@ -1693,6 +2081,9 @@ export default function EnhancedSentimentAnalysisDashboard() {
                                 </button>
                                 <button className="p-2 text-gray-400 hover:text-purple-600 rounded-lg hover:bg-purple-50">
                                   <Volume2 className="w-4 h-4" />
+                                </button>
+                                <button className="p-2 text-gray-400 hover:text-emerald-600 rounded-lg hover:bg-emerald-50">
+                                  <Play className="w-4 h-4" />
                                 </button>
                               </div>
                             </td>
