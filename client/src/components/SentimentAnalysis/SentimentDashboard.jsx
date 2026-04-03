@@ -40,7 +40,6 @@ export default function EnhancedSentimentAnalysisDashboard() {
   // State for sidebar and navigation
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [activeMenu, setActiveMenu] = useState("dashboard");
-  const [language, setLanguage] = useState("en");
   const [selectedCustomer, setSelectedCustomer] = useState(null);
   
   // Audio upload states
@@ -82,488 +81,6 @@ export default function EnhancedSentimentAnalysisDashboard() {
   const mediaRecorderRef = useRef(null);
   const audioChunksRef = useRef([]);
   const animationRef = useRef(null);
-
-  // Languages supported with translations
-  const languages = [
-    { code: "en", name: "English", icon: "🇺🇸" },
-    { code: "hi", name: "Hindi", icon: "🇮🇳" },
-    { code: "te", name: "Telugu", icon: "🇮🇳" },
-    { code: "ta", name: "Tamil", icon: "🇮🇳" },
-    { code: "ml", name: "Malayalam", icon: "🇮🇳" },
-    { code: "es", name: "Spanish", icon: "🇪🇸" },
-    { code: "fr", name: "French", icon: "🇫🇷" },
-    { code: "de", name: "German", icon: "🇩🇪" },
-    { code: "ja", name: "Japanese", icon: "🇯🇵" },
-    { code: "ko", name: "Korean", icon: "🇰🇷" },
-    { code: "zh", name: "Chinese", icon: "🇨🇳" },
-    { code: "ar", name: "Arabic", icon: "🇸🇦" },
-  ];
-
-  // Complete translations object
-  const translations = {
-    en: {
-      dashboard: "Dashboard",
-      customers: "Customers",
-      analysis: "Sentiment Analysis",
-      records: "Analysis Records",
-      settings: "Settings",
-      totalAnalyses: "Total Analyses",
-      positive: "Positive",
-      negative: "Negative",
-      neutral: "Neutral",
-      avgConfidence: "Avg Confidence",
-      sentimentDistribution: "Sentiment Distribution",
-      weeklyTrend: "Weekly Trend",
-      recentAnalyses: "Recent Analyses",
-      customerManagement: "Customer Management",
-      manageCustomerDatabase: "Manage your customer database and analysis history",
-      addNewCustomer: "Add New Customer",
-      searchCustomers: "Search customers by name, email, or phone...",
-      noCustomersYet: "No Customers Yet",
-      addFirstCustomer: "Add First Customer",
-      sentimentAnalysis: "Sentiment Analysis",
-      analyzingFor: "Analyzing sentiment for",
-      selectCustomerToBegin: "Select a customer to begin analysis",
-      changeCustomer: "Change Customer",
-      selectCustomer: "Select Customer",
-      uploadAudioFile: "Upload Audio File",
-      liveRecording: "Live Recording",
-      dragDropAudio: "Drag & drop your audio file here, or click to browse supported formats",
-      browseFiles: "Browse Files",
-      supportedFormats: "Supports: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (Max 50MB)",
-      analyzeSentiment: "Analyze Sentiment",
-      analyzingAudio: "Analyzing Audio...",
-      analysisResults: "Analysis Results",
-      sentimentDetected: "Sentiment Detected",
-      confidenceScore: "Confidence Score",
-      fileInformation: "File Information",
-      filename: "Filename",
-      analysisType: "Analysis Type",
-      timestamp: "Timestamp",
-      readyToRecord: "Ready to Record",
-      recordingInProgress: "Recording in progress...",
-      clickToStop: "Click to stop and analyze",
-      clickToStart: "Click microphone to start recording",
-      recordingAnalysisComplete: "Recording Analysis Complete",
-      voiceSentimentDetected: "Voice sentiment detected from microphone",
-      analysisRecords: "Analysis Records",
-      completeHistory: "Complete history of all sentiment analyses",
-      searchRecords: "Search records...",
-      allSentiments: "All Sentiments",
-      positiveOnly: "Positive Only",
-      negativeOnly: "Negative Only",
-      neutralOnly: "Neutral Only",
-      showingRecords: "Showing",
-      ofRecords: "of",
-      records: "records",
-      previous: "Previous",
-      next: "Next",
-      nameRequired: "Please select or add a customer first",
-      selectOrAddCustomer: "Select or Add Customer",
-      addCustomerName: "Add Customer Name",
-      nameRequiredForAnalysis: "Customer name is required for analysis",
-      customerName: "Customer Name",
-      emailAddress: "Email Address",
-      phoneNumber: "Phone Number",
-      cancel: "Cancel",
-      language: "Language",
-      refreshData: "Refresh Data",
-      refresh: "Refresh",
-      noAnalysesYet: "No analyses yet. Upload or record audio to get started!",
-      noAnalysisRecords: "No analysis records yet",
-      startAnalyzing: "Start analyzing audio to see records here",
-      voiceSentiment: "Voice Sentiment",
-      unknownCustomer: "Unknown Customer",
-      recording: "Recording",
-      upload: "Upload",
-      actions: "Actions",
-      dateTime: "Date & Time",
-      method: "Method",
-      satisfaction: "Satisfaction",
-      sentimentExplanation: "Sentiment Explanation",
-      positiveExplanation: "Positive sentiment indicates satisfaction, happiness, or approval in the audio.",
-      negativeExplanation: "Negative sentiment indicates dissatisfaction, anger, or disapproval in the audio.",
-      neutralExplanation: "Neutral sentiment indicates mixed or no clear emotional tone in the audio.",
-      playRecording: "Play Recording",
-      pauseRecording: "Pause Recording",
-      viewDetails: "View Details",
-      deleteRecording: "Delete Recording",
-      recordingsList: "Recordings List",
-      noRecordingsYet: "No recordings yet for this customer",
-      lastUpdated: "Last Updated",
-      analysisDate: "Analysis Date"
-    },
-    hi: {
-      dashboard: "डैशबोर्ड",
-      customers: "ग्राहक",
-      analysis: "भावना विश्लेषण",
-      records: "विश्लेषण रिकॉर्ड",
-      settings: "सेटिंग्स",
-      totalAnalyses: "कुल विश्लेषण",
-      positive: "सकारात्मक",
-      negative: "नकारात्मक",
-      neutral: "तटस्थ",
-      avgConfidence: "औसत विश्वास",
-      sentimentDistribution: "भावना वितरण",
-      weeklyTrend: "साप्ताहिक रुझान",
-      recentAnalyses: "हाल के विश्लेषण",
-      customerManagement: "ग्राहक प्रबंधन",
-      manageCustomerDatabase: "अपने ग्राहक डेटाबेस और विश्लेषण इतिहास का प्रबंधन करें",
-      addNewCustomer: "नया ग्राहक जोड़ें",
-      searchCustomers: "नाम, ईमेल या फोन द्वारा ग्राहक खोजें...",
-      noCustomersYet: "अभी तक कोई ग्राहक नहीं",
-      addFirstCustomer: "पहला ग्राहक जोड़ें",
-      sentimentAnalysis: "भावना विश्लेषण",
-      analyzingFor: "के लिए भावना विश्लेषण",
-      selectCustomerToBegin: "विश्लेषण शुरू करने के लिए एक ग्राहक चुनें",
-      changeCustomer: "ग्राहक बदलें",
-      selectCustomer: "ग्राहक चुनें",
-      uploadAudioFile: "ऑडियो फ़ाइल अपलोड करें",
-      liveRecording: "लाइव रिकॉर्डिंग",
-      dragDropAudio: "अपनी ऑडियो फ़ाइल यहाँ खींचें और छोड़ें, या समर्थित प्रारूपों को ब्राउज़ करने के लिए क्लिक करें",
-      browseFiles: "फ़ाइलें ब्राउज़ करें",
-      supportedFormats: "समर्थन: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (अधिकतम 50MB)",
-      analyzeSentiment: "भावना विश्लेषण करें",
-      analyzingAudio: "ऑडियो का विश्लेषण किया जा रहा है...",
-      analysisResults: "विश्लेषण परिणाम",
-      sentimentDetected: "भावना का पता चला",
-      confidenceScore: "विश्वास स्कोर",
-      fileInformation: "फ़ाइल जानकारी",
-      filename: "फ़ाइलनाम",
-      analysisType: "विश्लेषण प्रकार",
-      timestamp: "समयस्टैम्प",
-      readyToRecord: "रिकॉर्ड करने के लिए तैयार",
-      recordingInProgress: "रिकॉर्डिंग प्रगति पर है...",
-      clickToStop: "रोकने और विश्लेषण करने के लिए क्लिक करें",
-      clickToStart: "रिकॉर्डिंग शुरू करने के लिए माइक्रोफ़ोन पर क्लिक करें",
-      recordingAnalysisComplete: "रिकॉर्डिंग विश्लेषण पूरा",
-      voiceSentimentDetected: "माइक्रोफ़ोन से आवाज भावना का पता चला",
-      analysisRecords: "विश्लेषण रिकॉर्ड",
-      completeHistory: "सभी भावना विश्लेषणों का पूरा इतिहास",
-      searchRecords: "रिकॉर्ड खोजें...",
-      allSentiments: "सभी भावनाएं",
-      positiveOnly: "केवल सकारात्मक",
-      negativeOnly: "केवल नकारात्मक",
-      neutralOnly: "केवल तटस्थ",
-      showingRecords: "दिखा रहा है",
-      ofRecords: "का",
-      records: "रिकॉर्ड",
-      previous: "पिछला",
-      next: "अगला",
-      nameRequired: "कृपया पहले एक ग्राहक चुनें या जोड़ें",
-      selectOrAddCustomer: "ग्राहक चुनें या जोड़ें",
-      addCustomerName: "ग्राहक नाम जोड़ें",
-      nameRequiredForAnalysis: "विश्लेषण के लिए ग्राहक नाम आवश्यक है",
-      customerName: "ग्राहक का नाम",
-      emailAddress: "ईमेल पता",
-      phoneNumber: "फोन नंबर",
-      cancel: "रद्द करें",
-      language: "भाषा",
-      refreshData: "डेटा ताज़ा करें",
-      refresh: "ताज़ा करें",
-      noAnalysesYet: "अभी तक कोई विश्लेषण नहीं। शुरू करने के लिए ऑडियो अपलोड या रिकॉर्ड करें!",
-      noAnalysisRecords: "अभी तक कोई विश्लेषण रिकॉर्ड नहीं",
-      startAnalyzing: "रिकॉर्ड देखने के लिए ऑडियो का विश्लेषण शुरू करें",
-      voiceSentiment: "आवाज भावना",
-      unknownCustomer: "अज्ञात ग्राहक",
-      recording: "रिकॉर्डिंग",
-      upload: "अपलोड",
-      actions: "कार्रवाइयाँ",
-      dateTime: "दिनांक और समय",
-      method: "तरीका",
-      satisfaction: "संतुष्टि",
-      sentimentExplanation: "भावना स्पष्टीकरण",
-      positiveExplanation: "सकारात्मक भावना ऑडियो में संतुष्टि, खुशी या अनुमोदन को दर्शाती है।",
-      negativeExplanation: "नकारात्मक भावना ऑडियो में असंतोष, गुस्सा या अस्वीकृति को दर्शाती है।",
-      neutralExplanation: "तटस्थ भावना ऑडियो में मिश्रित या कोई स्पष्ट भावनात्मक स्वर नहीं दर्शाती है।",
-      playRecording: "रिकॉर्डिंग चलाएं",
-      pauseRecording: "रिकॉर्डिंग रोकें",
-      viewDetails: "विवरण देखें",
-      deleteRecording: "रिकॉर्डिंग हटाएं",
-      recordingsList: "रिकॉर्डिंग सूची",
-      noRecordingsYet: "इस ग्राहक के लिए अभी तक कोई रिकॉर्डिंग नहीं है",
-      lastUpdated: "अंतिम अपडेट",
-      analysisDate: "विश्लेषण तिथि"
-    },
-    te: {
-      dashboard: "డాష్బోర్డ్",
-      customers: "కస్టమర్లు",
-      analysis: "భావోద్వేగ విశ్లేషణ",
-      records: "విశ్లేషణ రికార్డులు",
-      settings: "సెట్టింగులు",
-      totalAnalyses: "మొత్తం విశ్లేషణలు",
-      positive: "సానుకూల",
-      negative: "ప్రతికూల",
-      neutral: "తటస్థ",
-      avgConfidence: "సగటు నమ్మకం",
-      sentimentDistribution: "భావోద్వేగ పంపిణీ",
-      weeklyTrend: "వారపు పట్టు",
-      recentAnalyses: "ఇటీవలి విశ్లేషణలు",
-      customerManagement: "కస్టమర్ నిర్వహణ",
-      manageCustomerDatabase: "మీ కస్టమర్ డేటాబేస్ మరియు విశ్లేషణ చరిత్రను నిర్వహించండి",
-      addNewCustomer: "క్రొత్త కస్టమర్ జోడించు",
-      searchCustomers: "పేరు, ఇమెయిల్ లేదా ఫోన్ ద్వారా కస్టమర్లను వెతకండి...",
-      noCustomersYet: "ఇంకా కస్టమర్లు లేరు",
-      addFirstCustomer: "మొదటి కస్టమర్ జోడించు",
-      sentimentAnalysis: "భావోద్వేగ విశ్లేషణ",
-      analyzingFor: "కోసం భావోద్వేగ విశ్లేషణ",
-      selectCustomerToBegin: "విశ్లేషణ ప్రారంభించడానికి కస్టమర్‌ను ఎంచుకోండి",
-      changeCustomer: "కస్టమర్ మార్చు",
-      selectCustomer: "కస్టమర్ ఎంచుకోండి",
-      uploadAudioFile: "ఆడియో ఫైల్ అప్‌లోడ్ చేయండి",
-      liveRecording: "లైవ్ రికార్డింగ్",
-      dragDropAudio: "మీ ఆడియో ఫైల్‌ను ఇక్కడ లాగండి మరియు డ్రాప్ చేయండి, లేదా మద్దతు ఉన్న ఫార్మాట్లను బ్రౌజ్ చేయడానికి క్లిక్ చేయండి",
-      browseFiles: "ఫైళ్లను బ్రౌజ్ చేయండి",
-      supportedFormats: "మద్దతు: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (గరిష్టం 50MB)",
-      analyzeSentiment: "భావోద్వేగ విశ్లేషణ చేయండి",
-      analyzingAudio: "ఆడియో విశ్లేషించబడుతోంది...",
-      analysisResults: "విశ్లేషణ ఫలితాలు",
-      sentimentDetected: "భావోద్వేగం కనుగొనబడింది",
-      confidenceScore: "విశ్వాస స్కోరు",
-      fileInformation: "ఫైల్ సమాచారం",
-      filename: "ఫైల్ పేరు",
-      analysisType: "విశ్లేషణ రకం",
-      timestamp: "టైమ్‌స్టాంప్",
-      readyToRecord: "రికార్డ్ చేయడానికి సిద్ధంగా ఉంది",
-      recordingInProgress: "రికార్డింగ్ చేస్తోంది...",
-      clickToStop: "నిలుపు మరియు విశ్లేషించు క్లిక్ చేయండి",
-      clickToStart: "రికార్డింగ్ ప్రారంభించడానికి మైక్రోఫోన్‌పై క్లిక్ చేయండి",
-      recordingAnalysisComplete: "రికార్డింగ్ విశ్లేషణ పూర్తయింది",
-      voiceSentimentDetected: "మైక్రోఫోన్ నుండి వాయిస్ భావోద్వేగం కనుగొనబడింది",
-      analysisRecords: "విశ్లేషణ రికార్డులు",
-      completeHistory: "అన్ని భావోద్వేగ విశ్లేషణల పూర్తి చరిత్ర",
-      searchRecords: "రికార్డులు వెతకండి...",
-      allSentiments: "అన్ని భావోద్వేగాలు",
-      positiveOnly: "సానుకూల మాత్రమే",
-      negativeOnly: "ప్రతికూల మాత్రమే",
-      neutralOnly: "తటస్థ మాత్రమే",
-      showingRecords: "చూపిస్తోంది",
-      ofRecords: "యొక్క",
-      records: "రికార్డులు",
-      previous: "మునుపటి",
-      next: "తదుపరి",
-      nameRequired: "దయచేసి ముందుగా కస్టమర్‌ను ఎంచుకోండి లేదా జోడించండి",
-      selectOrAddCustomer: "కస్టమర్ ఎంచుకోండి లేదా జోడించండి",
-      addCustomerName: "కస్టమర్ పేరు జోడించు",
-      nameRequiredForAnalysis: "విశ్లేషణ కోసం కస్టమర్ పేరు అవసరం",
-      customerName: "కస్టమర్ పేరు",
-      emailAddress: "ఇమెయిల్ చిరునామా",
-      phoneNumber: "ఫోన్ నంబర్",
-      cancel: "రద్దు చేయండి",
-      language: "భాష",
-      refreshData: "డేటా రిఫ్రెష్ చేయండి",
-      refresh: "రిఫ్రెష్",
-      noAnalysesYet: "ఇంకా విశ్లేషణలు లేవు. ప్రారంభించడానికి ఆడియో అప్‌లోడ్ చేయండి లేదా రికార్డ్ చేయండి!",
-      noAnalysisRecords: "ఇంకా విశ్లేషణ రికార్డులు లేవు",
-      startAnalyzing: "రికార్డ్లు చూడడానికి ఆడియో విశ్లేషణ ప్రారంభించండి",
-      voiceSentiment: "వాయిస్ భావోద్వేగం",
-      unknownCustomer: "తెలియని కస్టమర్",
-      recording: "రికార్డింగ్",
-      upload: "అప్‌లోడ్",
-      actions: "చర్యలు",
-      dateTime: "తేదీ మరియు సమయం",
-      method: "పద్ధతి",
-      satisfaction: "సంతృప్తి",
-      sentimentExplanation: "భావోద్వేగ వివరణ",
-      positiveExplanation: "సానుకూల భావోద్వేగం ఆడియోలో సంతృప్తి, సంతోషం లేదా ఆమోదాన్ని సూచిస్తుంది.",
-      negativeExplanation: "ప్రతికూల భావోద్వేగం ఆడియోలో అసంతృప్తి, కోపం లేదా అసమ్మతిని సూచిస్తుంది.",
-      neutralExplanation: "తటస్థ భావోద్వేగం ఆడియోలో మిశ్రమ లేదా స్పష్టమైన భావోద్వేగ స్వరం లేదని సూచిస్తుంది.",
-      playRecording: "రికార్డింగ్ ప్లే చేయండి",
-      pauseRecording: "రికార్డింగ్ పాజ్ చేయండి",
-      viewDetails: "వివరాలు చూడండి",
-      deleteRecording: "రికార్డింగ్ తొలగించండి",
-      recordingsList: "రికార్డింగ్ జాబితా",
-      noRecordingsYet: "ఈ కస్టమర్ కోసం ఇంకా రికార్డింగ్ లేదు",
-      lastUpdated: "చివరి నవీకరణ",
-      analysisDate: "విశ్లేషణ తేదీ"
-    },
-    ta: {
-      dashboard: "டாஷ்போர்டு",
-      customers: "வாடிக்கையாளர்கள்",
-      analysis: "உணர்வு பகுப்பாய்வு",
-      records: "பகுப்பாய்வு பதிவுகள்",
-      settings: "அமைப்புகள்",
-      totalAnalyses: "மொத்த பகுப்பாய்வுகள்",
-      positive: "நேர்மறை",
-      negative: "எதிர்மறை",
-      neutral: "நடுநிலை",
-      avgConfidence: "சராசரி நம்பிக்கை",
-      sentimentDistribution: "உணர்வு விநியோகம்",
-      weeklyTrend: "வாராந்திர போக்கு",
-      recentAnalyses: "சமீபத்திய பகுப்பாய்வுகள்",
-      customerManagement: "வாடிக்கையாளர் மேலாண்மை",
-      manageCustomerDatabase: "உங்கள் வாடிக்கையாளர் தரவுத்தளம் மற்றும் பகுப்பாய்வு வரலாற்றை நிர்வகிக்கவும்",
-      addNewCustomer: "புதிய வாடிக்கையாளரை சேர்க்கவும்",
-      searchCustomers: "பெயர், மின்னஞ்சல் அல்லது தொலைபேசி மூலம் வாடிக்கையாளர்களை தேடவும்...",
-      noCustomersYet: "இதுவரை வாடிக்கையாளர்கள் இல்லை",
-      addFirstCustomer: "முதல் வாடிக்கையாளரை சேர்க்கவும்",
-      sentimentAnalysis: "உணர்வு பகுப்பாய்வு",
-      analyzingFor: "க்கான உணர்வு பகுப்பாய்வு",
-      selectCustomerToBegin: "பகுப்பாய்வைத் தொடங்க ஒரு வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும்",
-      changeCustomer: "வாடிக்கையாளரை மாற்று",
-      selectCustomer: "வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும்",
-      uploadAudioFile: "ஆடியோ கோப்பை பதிவேற்றவும்",
-      liveRecording: "நேரடி பதிவு",
-      dragDropAudio: "உங்கள் ஆடியோ கோப்பை இங்கே இழுத்து விடவும், அல்லது ஆதரிக்கப்படும் வடிவங்களை உலாவ கிளிக் செய்யவும்",
-      browseFiles: "கோப்புகளை உலாவு",
-      supportedFormats: "ஆதரவு: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (அதிகபட்சம் 50MB)",
-      analyzeSentiment: "உணர்வு பகுப்பாய்வு செய்",
-      analyzingAudio: "ஆடியோ பகுப்பாய்வு செய்யப்படுகிறது...",
-      analysisResults: "பகுப்பாய்வு முடிவுகள்",
-      sentimentDetected: "உணர்வு கண்டறியப்பட்டது",
-      confidenceScore: "நம்பிக்கை மதிப்பெண்",
-      fileInformation: "கோப்பு தகவல்",
-      filename: "கோப்பு பெயர்",
-      analysisType: "பகுப்பாய்வு வகை",
-      timestamp: "நேர முத்திரை",
-      readyToRecord: "பதிவு செய்ய தயாராக உள்ளது",
-      recordingInProgress: "பதிவு நடந்து கொண்டிருக்கிறது...",
-      clickToStop: "நிறுத்தி பகுப்பாய்வு செய்ய கிளிக் செய்யவும்",
-      clickToStart: "பதிவைத் தொடங்க மைக்ரோஃபோனைக் கிளிக் செய்யவும்",
-      recordingAnalysisComplete: "பதிவு பகுப்பாய்வு முடிந்தது",
-      voiceSentimentDetected: "மைக்ரோஃபோனிலிருந்து குரல் உணர்வு கண்டறியப்பட்டது",
-      analysisRecords: "பகுப்பாய்வு பதிவுகள்",
-      completeHistory: "அனைத்து உணர்வு பகுப்பாய்வுகளின் முழு வரலாறு",
-      searchRecords: "பதிவுகளைத் தேடுங்கள்...",
-      allSentiments: "அனைத்து உணர்வுகள்",
-      positiveOnly: "நேர்மறை மட்டும்",
-      negativeOnly: "எதிர்மறை மட்டும்",
-      neutralOnly: "நடுநிலை மட்டும்",
-      showingRecords: "காட்டுகிறது",
-      ofRecords: "இன்",
-      records: "பதிவுகள்",
-      previous: "முந்தைய",
-      next: "அடுத்தது",
-      nameRequired: "முதலில் ஒரு வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும் அல்லது சேர்க்கவும்",
-      selectOrAddCustomer: "வாடிக்கையாளரைத் தேர்ந்தெடுக்கவும் அல்லது சேர்க்கவும்",
-      addCustomerName: "வாடிக்கையாளர் பெயரைச் சேர்க்கவும்",
-      nameRequiredForAnalysis: "பகுப்பாய்வுக்கு வாடிக்கையாளர் பெயர் தேவை",
-      customerName: "வாடிக்கையாளர் பெயர்",
-      emailAddress: "மின்னஞ்சல் முகவரி",
-      phoneNumber: "தொலைபேசி எண்",
-      cancel: "ரத்து செய்",
-      language: "மொழி",
-      refreshData: "தரவைப் புதுப்பிக்கவும்",
-      refresh: "புதுப்பிக்கவும்",
-      noAnalysesYet: "இதுவரை பகுப்பாய்வுகள் இல்லை. தொடங்க ஆடியோ பதிவேற்ற அல்லது பதிவு செய்யவும்!",
-      noAnalysisRecords: "இதுவரை பகுப்பாய்வு பதிவுகள் இல்லை",
-      startAnalyzing: "பதிவுகளைப் பார்க்க ஆடியோ பகுப்பாய்வைத் தொடங்கவும்",
-      voiceSentiment: "குரல் உணர்வு",
-      unknownCustomer: "தெரியாத வாடிக்கையாளர்",
-      recording: "பதிவு",
-      upload: "பதிவேற்று",
-      actions: "செயல்கள்",
-      dateTime: "தேதி மற்றும் நேரம்",
-      method: "முறை",
-      satisfaction: "திருப்தி",
-      sentimentExplanation: "உணர்வு விளக்கம்",
-      positiveExplanation: "நேர்மறை உணர்வு ஆடியோவில் திருப்தி, மகிழ்ச்சி அல்லது அனுமதியைக் குறிக்கிறது.",
-      negativeExplanation: "எதிர்மறை உணர்வு ஆடியோவில் அதிருப்தி, கோபம் அல்லது ஏற்றுக்கொள்ளாமையைக் குறிக்கிறது.",
-      neutralExplanation: "நடுநிலை உணர்வு ஆடியோவில் கலப்பு அல்லது தெளிவான உணர்ச்சி தொனி இல்லை என்பதைக் குறிக்கிறது.",
-      playRecording: "பதிவை இயக்கு",
-      pauseRecording: "பதிவை இடைநிறுத்து",
-      viewDetails: "விவரங்களைக் காண்க",
-      deleteRecording: "பதிவை நீக்கு",
-      recordingsList: "பதிவு பட்டியல்",
-      noRecordingsYet: "இந்த வாடிக்கையாளருக்கு இதுவரை பதிவுகள் இல்லை",
-      lastUpdated: "கடைசியாக புதுப்பிக்கப்பட்டது",
-      analysisDate: "பகுப்பாய்வு தேதி"
-    },
-    es: {
-      dashboard: "Panel",
-      customers: "Clientes",
-      analysis: "Análisis de Sentimiento",
-      records: "Registros de Análisis",
-      settings: "Configuración",
-      totalAnalyses: "Análisis Totales",
-      positive: "Positivo",
-      negative: "Negativo",
-      neutral: "Neutral",
-      avgConfidence: "Confianza Promedio",
-      sentimentDistribution: "Distribución de Sentimiento",
-      weeklyTrend: "Tendencia Semanal",
-      recentAnalyses: "Análisis Recientes",
-      customerManagement: "Gestión de Clientes",
-      manageCustomerDatabase: "Gestione su base de datos de clientes e historial de análisis",
-      addNewCustomer: "Agregar Nuevo Cliente",
-      searchCustomers: "Buscar clientes por nombre, email o teléfono...",
-      noCustomersYet: "Aún No Hay Clientes",
-      addFirstCustomer: "Agregar Primer Cliente",
-      sentimentAnalysis: "Análisis de Sentimiento",
-      analyzingFor: "Analizando sentimiento para",
-      selectCustomerToBegin: "Seleccione un cliente para comenzar el análisis",
-      changeCustomer: "Cambiar Cliente",
-      selectCustomer: "Seleccionar Cliente",
-      uploadAudioFile: "Subir Archivo de Audio",
-      liveRecording: "Grabación en Vivo",
-      dragDropAudio: "Arrastre y suelte su archivo de audio aquí, o haga clic para explorar formatos compatibles",
-      browseFiles: "Explorar Archivos",
-      supportedFormats: "Soporta: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (Máx. 50MB)",
-      analyzeSentiment: "Analizar Sentimiento",
-      analyzingAudio: "Analizando Audio...",
-      analysisResults: "Resultados del Análisis",
-      sentimentDetected: "Sentimiento Detectado",
-      confidenceScore: "Puntuación de Confianza",
-      fileInformation: "Información del Archivo",
-      filename: "Nombre del Archivo",
-      analysisType: "Tipo de Análisis",
-      timestamp: "Marca de Tiempo",
-      readyToRecord: "Listo para Grabar",
-      recordingInProgress: "Grabación en progreso...",
-      clickToStop: "Haga clic para detener y analizar",
-      clickToStart: "Haga clic en el micrófono para comenzar a grabar",
-      recordingAnalysisComplete: "Análisis de Grabación Completo",
-      voiceSentimentDetected: "Sentimiento de voz detectado del micrófono",
-      analysisRecords: "Registros de Análisis",
-      completeHistory: "Historial completo de todos los análisis de sentimiento",
-      searchRecords: "Buscar registros...",
-      allSentiments: "Todos los Sentimientos",
-      positiveOnly: "Solo Positivo",
-      negativeOnly: "Solo Negativo",
-      neutralOnly: "Solo Neutral",
-      showingRecords: "Mostrando",
-      ofRecords: "de",
-      records: "registros",
-      previous: "Anterior",
-      next: "Siguiente",
-      nameRequired: "Seleccione o agregue un cliente primero",
-      selectOrAddCustomer: "Seleccionar o Agregar Cliente",
-      addCustomerName: "Agregar Nombre del Cliente",
-      nameRequiredForAnalysis: "Se requiere el nombre del cliente para el análisis",
-      customerName: "Nombre del Cliente",
-      emailAddress: "Dirección de Correo Electrónico",
-      phoneNumber: "Número de Teléfono",
-      cancel: "Cancelar",
-      language: "Idioma",
-      refreshData: "Actualizar Datos",
-      refresh: "Actualizar",
-      noAnalysesYet: "Aún no hay análisis. ¡Suba o grabe audio para comenzar!",
-      noAnalysisRecords: "Aún no hay registros de análisis",
-      startAnalyzing: "Comience a analizar audio para ver registros aquí",
-      voiceSentiment: "Sentimiento de Voz",
-      unknownCustomer: "Cliente Desconocido",
-      recording: "Grabación",
-      upload: "Subir",
-      actions: "Acciones",
-      dateTime: "Fecha y Hora",
-      method: "Método",
-      satisfaction: "Satisfacción",
-      sentimentExplanation: "Explicación del Sentimiento",
-      positiveExplanation: "El sentimiento positivo indica satisfacción, felicidad o aprobación en el audio.",
-      negativeExplanation: "El sentimiento negativo indica insatisfacción, enojo o desaprobación en el audio.",
-      neutralExplanation: "El sentimiento neutral indica tono emocional mixto o no claro en el audio.",
-      playRecording: "Reproducir Grabación",
-      pauseRecording: "Pausar Grabación",
-      viewDetails: "Ver Detalles",
-      deleteRecording: "Eliminar Grabación",
-      recordingsList: "Lista de Grabaciones",
-      noRecordingsYet: "Aún no hay grabaciones para este cliente",
-      lastUpdated: "Última Actualización",
-      analysisDate: "Fecha de Análisis"
-    }
-  };
-
-  const t = translations[language] || translations.en;
 
   // Add sample Indian customer names for testing
   const indianNames = [
@@ -900,9 +417,9 @@ export default function EnhancedSentimentAnalysisDashboard() {
   const getSentimentExplanation = (sentiment) => {
     const lowerSentiment = sentiment?.toLowerCase();
     switch(lowerSentiment) {
-      case "positive": return t.positiveExplanation;
-      case "negative": return t.negativeExplanation;
-      default: return t.neutralExplanation;
+      case "positive": return "Positive sentiment indicates satisfaction, happiness, or approval in the audio.";
+      case "negative": return "Negative sentiment indicates dissatisfaction, anger, or disapproval in the audio.";
+      default: return "Neutral sentiment indicates mixed or no clear emotional tone in the audio.";
     }
   };
 
@@ -959,7 +476,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
               }`}
             >
               <BarChart3 className="w-5 h-5 mr-3" />
-              <span className="font-medium">{t.dashboard}</span>
+              <span className="font-medium">Dashboard</span>
               {activeMenu === "dashboard" && <ChevronRight className="w-4 h-4 ml-auto" />}
             </button>
 
@@ -972,7 +489,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
               }`}
             >
               <Users className="w-5 h-5 mr-3" />
-              <span className="font-medium">{t.customers}</span>
+              <span className="font-medium">Customers</span>
               {activeMenu === "customers" && <ChevronRight className="w-4 h-4 ml-auto" />}
             </button>
 
@@ -985,7 +502,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
               }`}
             >
               <Activity className="w-5 h-5 mr-3" />
-              <span className="font-medium">{t.analysis}</span>
+              <span className="font-medium">Sentiment Analysis</span>
               {activeMenu === "analysis" && <ChevronRight className="w-4 h-4 ml-auto" />}
             </button>
 
@@ -998,36 +515,17 @@ export default function EnhancedSentimentAnalysisDashboard() {
               }`}
             >
               <History className="w-5 h-5 mr-3" />
-              <span className="font-medium">{t.records}</span>
+              <span className="font-medium">Analysis Records</span>
               {activeMenu === "records" && <ChevronRight className="w-4 h-4 ml-auto" />}
             </button>
 
             <div className="pt-4 mt-4 border-t border-gray-200">
               <button className="flex items-center w-full p-3 text-gray-600 rounded-xl hover:bg-gray-50">
                 <Settings className="w-5 h-5 mr-3" />
-                <span className="font-medium">{t.settings}</span>
+                <span className="font-medium">Settings</span>
               </button>
             </div>
           </nav>
-
-          {/* Language Selector */}
-          <div className="p-4 border-t border-gray-200">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-gray-600">{t.language}</span>
-              <GlobeIcon className="w-4 h-4 text-gray-400" />
-            </div>
-            <select
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-              className="w-full p-2 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              {languages.map(lang => (
-                <option key={lang.code} value={lang.code}>
-                  {lang.icon} {lang.name}
-                </option>
-              ))}
-            </select>
-          </div>
 
           {/* User Profile */}
           <div className="p-4 border-t border-gray-200">
@@ -1057,10 +555,10 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 {sidebarOpen ? <X className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}
               </button>
               <h1 className="text-2xl font-bold text-gray-800">
-                {activeMenu === "dashboard" && t.dashboard}
-                {activeMenu === "customers" && t.customers}
-                {activeMenu === "analysis" && t.analysis}
-                {activeMenu === "records" && t.records}
+                {activeMenu === "dashboard" && "Dashboard"}
+                {activeMenu === "customers" && "Customers"}
+                {activeMenu === "analysis" && "Sentiment Analysis"}
+                {activeMenu === "records" && "Analysis Records"}
               </h1>
             </div>
 
@@ -1074,7 +572,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 className="flex items-center px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100"
               >
                 <RefreshCw className="w-4 h-4 mr-2" />
-                {t.refreshData}
+                Refresh Data
               </button>
             </div>
           </div>
@@ -1089,7 +587,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">{t.totalAnalyses}</p>
+                      <p className="text-sm text-gray-500">Total Analyses</p>
                       <p className="text-3xl font-bold text-gray-800 mt-2">{dashboardStats.total}</p>
                     </div>
                     <div className="p-3 bg-blue-50 rounded-xl">
@@ -1104,7 +602,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">{t.positive}</p>
+                      <p className="text-sm text-gray-500">Positive</p>
                       <p className="text-3xl font-bold text-emerald-600 mt-2">{dashboardStats.positive}</p>
                     </div>
                     <div className="p-3 bg-emerald-50 rounded-xl">
@@ -1122,7 +620,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">{t.negative}</p>
+                      <p className="text-sm text-gray-500">Negative</p>
                       <p className="text-3xl font-bold text-red-600 mt-2">{dashboardStats.negative}</p>
                     </div>
                     <div className="p-3 bg-red-50 rounded-xl">
@@ -1140,7 +638,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm text-gray-500">{t.avgConfidence}</p>
+                      <p className="text-sm text-gray-500">Avg Confidence</p>
                       <p className="text-3xl font-bold text-purple-600 mt-2">{dashboardStats.avgConfidence.toFixed(1)}%</p>
                     </div>
                     <div className="p-3 bg-purple-50 rounded-xl">
@@ -1161,7 +659,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 {/* Sentiment Distribution */}
                 <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-gray-800">{t.sentimentDistribution}</h2>
+                    <h2 className="text-xl font-bold text-gray-800">Sentiment Distribution</h2>
                     <Filter className="w-5 h-5 text-gray-400" />
                   </div>
                   <div className="h-64 flex items-end justify-center gap-4 mb-6">
@@ -1171,7 +669,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         style={{ height: `${sentimentDistribution[0] * 2}px` }}
                       />
                       <span className="mt-2 text-lg font-bold text-gray-800">{sentimentDistribution[0]}%</span>
-                      <span className="text-emerald-600 text-sm font-medium">{t.positive}</span>
+                      <span className="text-emerald-600 text-sm font-medium">Positive</span>
                     </div>
                     <div className="flex flex-col items-center">
                       <div 
@@ -1179,7 +677,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         style={{ height: `${sentimentDistribution[1] * 2}px` }}
                       />
                       <span className="mt-2 text-lg font-bold text-gray-800">{sentimentDistribution[1]}%</span>
-                      <span className="text-red-600 text-sm font-medium">{t.negative}</span>
+                      <span className="text-red-600 text-sm font-medium">Negative</span>
                     </div>
                     <div className="flex flex-col items-center">
                       <div 
@@ -1187,7 +685,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         style={{ height: `${sentimentDistribution[2] * 2}px` }}
                       />
                       <span className="mt-2 text-lg font-bold text-gray-800">{sentimentDistribution[2]}%</span>
-                      <span className="text-blue-600 text-sm font-medium">{t.neutral}</span>
+                      <span className="text-blue-600 text-sm font-medium">Neutral</span>
                     </div>
                   </div>
                 </div>
@@ -1195,7 +693,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 {/* Weekly Trend */}
                 <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                   <div className="flex items-center justify-between mb-6">
-                    <h2 className="text-xl font-bold text-gray-800">{t.weeklyTrend}</h2>
+                    <h2 className="text-xl font-bold text-gray-800">Weekly Trend</h2>
                     <Calendar className="w-5 h-5 text-gray-400" />
                   </div>
                   <div className="h-64 flex items-end justify-between gap-2 mb-6">
@@ -1219,31 +717,31 @@ export default function EnhancedSentimentAnalysisDashboard() {
               {/* Recent Analyses Table */}
               <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-xl font-bold text-gray-800">{t.recentAnalyses}</h2>
+                  <h2 className="text-xl font-bold text-gray-800">Recent Analyses</h2>
                   <button 
                     onClick={fetchHistory}
                     className="flex items-center px-4 py-2 text-sm font-medium text-blue-600 bg-blue-50 rounded-lg hover:bg-blue-100"
                   >
                     <RefreshCw className="w-4 h-4 mr-2" />
-                    {t.refresh}
+                    Refresh
                   </button>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
                       <tr className="text-left text-gray-500 border-b border-gray-200">
-                        <th className="pb-3 font-medium">{t.customerName}</th>
-                        <th className="pb-3 font-medium">{t.dateTime}</th>
-                        <th className="pb-3 font-medium">{t.sentimentDetected}</th>
-                        <th className="pb-3 font-medium">{t.confidenceScore}</th>
-                        <th className="pb-3 font-medium">{t.actions}</th>
+                        <th className="pb-3 font-medium">Customer Name</th>
+                        <th className="pb-3 font-medium">Date & Time</th>
+                        <th className="pb-3 font-medium">Sentiment Detected</th>
+                        <th className="pb-3 font-medium">Confidence Score</th>
+                        <th className="pb-3 font-medium">Actions</th>
                       </tr>
                     </thead>
                     <tbody>
                       {history.length === 0 ? (
                         <tr>
                           <td colSpan="5" className="py-8 text-center text-gray-500">
-                            {t.noAnalysesYet}
+                            No analyses yet. Upload or record audio to get started!
                           </td>
                         </tr>
                       ) : (
@@ -1253,7 +751,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                               <div className="flex items-center">
                                 <User className="w-4 h-4 text-gray-400 mr-3" />
                                 <span className="font-medium text-gray-800">
-                                  {item.customerName || t.unknownCustomer}
+                                  {item.customerName || "Unknown Customer"}
                                 </span>
                               </div>
                             </td>
@@ -1306,15 +804,15 @@ export default function EnhancedSentimentAnalysisDashboard() {
               <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-800">{t.customerManagement}</h2>
-                    <p className="text-gray-600 mt-1">{t.manageCustomerDatabase}</p>
+                    <h2 className="text-2xl font-bold text-gray-800">Customer Management</h2>
+                    <p className="text-gray-600 mt-1">Manage your customer database and analysis history</p>
                   </div>
                   <button
                     onClick={() => setShowAddCustomer(true)}
                     className="flex items-center px-4 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg transition-shadow"
                   >
                     <UserPlus className="w-5 h-5 mr-2" />
-                    {t.addNewCustomer}
+                    Add New Customer
                   </button>
                 </div>
 
@@ -1323,7 +821,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                   <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
                   <input
                     type="text"
-                    placeholder={t.searchCustomers}
+                    placeholder="Search customers by name, email, or phone..."
                     className="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                 </div>
@@ -1333,7 +831,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                   <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
                     <div className="bg-white rounded-2xl p-6 w-full max-w-md mx-4">
                       <div className="flex items-center justify-between mb-6">
-                        <h3 className="text-xl font-bold text-gray-800">{t.addCustomerName}</h3>
+                        <h3 className="text-xl font-bold text-gray-800">Add Customer Name</h3>
                         <button
                           onClick={() => setShowAddCustomer(false)}
                           className="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100"
@@ -1344,19 +842,19 @@ export default function EnhancedSentimentAnalysisDashboard() {
                       <div className="space-y-4">
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-2">
-                            {t.customerName} *
+                            Customer Name *
                           </label>
                           <input
                             type="text"
                             value={newCustomer.name}
                             onChange={(e) => setNewCustomer({...newCustomer, name: e.target.value})}
                             className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            placeholder={t.customerName}
+                            placeholder="Customer Name"
                           />
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-2">
-                            {t.emailAddress}
+                            Email Address
                           </label>
                           <input
                             type="email"
@@ -1368,7 +866,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         </div>
                         <div>
                           <label className="block text-sm font-medium text-gray-700 mb-2">
-                            {t.phoneNumber}
+                            Phone Number
                           </label>
                           <input
                             type="tel"
@@ -1383,13 +881,13 @@ export default function EnhancedSentimentAnalysisDashboard() {
                             onClick={addCustomer}
                             className="flex-1 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg"
                           >
-                            {t.addNewCustomer}
+                            Add New Customer
                           </button>
                           <button
                             onClick={() => setShowAddCustomer(false)}
                             className="flex-1 py-3 bg-gray-100 text-gray-700 font-medium rounded-xl hover:bg-gray-200"
                           >
-                            {t.cancel}
+                            Cancel
                           </button>
                         </div>
                       </div>
@@ -1402,14 +900,14 @@ export default function EnhancedSentimentAnalysisDashboard() {
                   {customers.length === 0 ? (
                     <div className="col-span-3 text-center py-12">
                       <Users className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                      <h3 className="text-xl font-medium text-gray-600 mb-2">{t.noCustomersYet}</h3>
+                      <h3 className="text-xl font-medium text-gray-600 mb-2">No Customers Yet</h3>
                       <p className="text-gray-500 mb-6">Add your first customer to start analyzing their sentiment</p>
                       <button
                         onClick={() => setShowAddCustomer(true)}
                         className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg"
                       >
                         <UserPlus className="w-5 h-5 mr-2" />
-                        {t.addFirstCustomer}
+                        Add First Customer
                       </button>
                     </div>
                   ) : (
@@ -1429,7 +927,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                           </div>
                           <div className="text-right">
                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                              {customer.totalAnalyses} {t.analysis}
+                              {customer.totalAnalyses} Analysis
                             </span>
                           </div>
                         </div>
@@ -1449,7 +947,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         <div className="mt-4 pt-4 border-t border-gray-100">
                           <div className="flex justify-between items-center">
                             <div className="text-xs text-gray-500">
-                              {t.satisfaction}: <span className="font-bold">{customer.satisfactionScore}%</span>
+                              Satisfaction: <span className="font-bold">{customer.satisfactionScore}%</span>
                             </div>
                             <div className="text-xs text-gray-500">
                               {new Date(customer.dateAdded).toLocaleDateString()}
@@ -1499,26 +997,26 @@ export default function EnhancedSentimentAnalysisDashboard() {
                   {/* Customer Analysis Stats */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                     <div className="bg-gray-50 rounded-xl p-4">
-                      <div className="text-sm text-gray-500">{t.totalAnalyses}</div>
+                      <div className="text-sm text-gray-500">Total Analyses</div>
                       <div className="text-2xl font-bold text-gray-800 mt-1">{selectedCustomer.totalAnalyses}</div>
                     </div>
                     <div className="bg-emerald-50 rounded-xl p-4">
-                      <div className="text-sm text-emerald-600">{t.positive}</div>
+                      <div className="text-sm text-emerald-600">Positive</div>
                       <div className="text-2xl font-bold text-emerald-700 mt-1">{selectedCustomer.positiveCount}</div>
                     </div>
                     <div className="bg-red-50 rounded-xl p-4">
-                      <div className="text-sm text-red-600">{t.negative}</div>
+                      <div className="text-sm text-red-600">Negative</div>
                       <div className="text-2xl font-bold text-red-700 mt-1">{selectedCustomer.negativeCount}</div>
                     </div>
                     <div className="bg-blue-50 rounded-xl p-4">
-                      <div className="text-sm text-blue-600">{t.satisfaction}</div>
+                      <div className="text-sm text-blue-600">Satisfaction</div>
                       <div className="text-2xl font-bold text-blue-700 mt-1">{selectedCustomer.satisfactionScore}%</div>
                     </div>
                   </div>
 
                   {/* Customer Recordings List */}
                   <div className="mb-6">
-                    <h4 className="text-lg font-bold text-gray-800 mb-4">{t.recordingsList}</h4>
+                    <h4 className="text-lg font-bold text-gray-800 mb-4">Recordings List</h4>
                     {selectedCustomer.analysisHistory && selectedCustomer.analysisHistory.length > 0 ? (
                       <div className="space-y-3">
                         {selectedCustomer.analysisHistory.map(analysis => (
@@ -1529,7 +1027,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                               </div>
                               <div>
                                 <p className="font-medium text-gray-800">
-                                  {analysis.method === 'recording' ? t.recording : t.upload}: {analysis.fileName}
+                                  {analysis.method === 'recording' ? 'Recording' : 'Upload'}: {analysis.fileName}
                                 </p>
                                 <p className="text-sm text-gray-500">{formatDate(analysis.date)}</p>
                                 <p className="text-xs text-gray-400 mt-1">
@@ -1560,7 +1058,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                     ) : (
                       <div className="text-center py-8 text-gray-500">
                         <FileAudio className="w-12 h-12 mx-auto mb-4 text-gray-300" />
-                        <p>{t.noRecordingsYet}</p>
+                        <p>No recordings yet for this customer</p>
                       </div>
                     )}
                   </div>
@@ -1575,7 +1073,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                       className="flex-1 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg"
                     >
                       <Mic className="w-5 h-5 inline mr-2" />
-                      {t.liveRecording}
+                      Live Recording
                     </button>
                     <button 
                       onClick={() => {
@@ -1585,7 +1083,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                       className="flex-1 py-3 bg-white border border-gray-300 text-gray-700 font-medium rounded-xl hover:bg-gray-50"
                     >
                       <Upload className="w-5 h-5 inline mr-2" />
-                      {t.uploadAudioFile}
+                      Upload Audio File
                     </button>
                   </div>
                 </div>
@@ -1604,8 +1102,8 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         <AlertCircle className="w-8 h-8 text-red-600" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold text-gray-800">{t.nameRequired}</h3>
-                        <p className="text-gray-600">{t.nameRequiredForAnalysis}</p>
+                        <h3 className="text-xl font-bold text-gray-800">Please select or add a customer first</h3>
+                        <p className="text-gray-600">Customer name is required for analysis</p>
                       </div>
                     </div>
                     <div className="space-y-4">
@@ -1618,7 +1116,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                           }}
                           className="py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg"
                         >
-                          {t.addNewCustomer}
+                          Add New Customer
                         </button>
                         <button
                           onClick={() => {
@@ -1627,14 +1125,14 @@ export default function EnhancedSentimentAnalysisDashboard() {
                           }}
                           className="py-3 bg-white border border-gray-300 text-gray-700 font-medium rounded-xl hover:bg-gray-50"
                         >
-                          {t.selectCustomer}
+                          Select Customer
                         </button>
                       </div>
                       <button
                         onClick={() => setShowCustomerModal(false)}
                         className="w-full py-3 bg-gray-100 text-gray-700 font-medium rounded-xl hover:bg-gray-200"
                       >
-                        {t.cancel}
+                        Cancel
                       </button>
                     </div>
                   </div>
@@ -1646,11 +1144,11 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 <div className="bg-gradient-to-r from-blue-50 to-purple-50 border-b border-blue-100 p-6">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h2 className="text-2xl font-bold text-gray-800">{t.sentimentAnalysis}</h2>
+                      <h2 className="text-2xl font-bold text-gray-800">Sentiment Analysis</h2>
                       <p className="text-gray-600 mt-1">
                         {selectedCustomer 
-                          ? `${t.analyzingFor} ${selectedCustomer.name}`
-                          : t.selectCustomerToBegin}
+                          ? `Analyzing sentiment for ${selectedCustomer.name}`
+                          : "Select a customer to begin analysis"}
                       </p>
                     </div>
                     <button
@@ -1658,7 +1156,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                       className="flex items-center px-4 py-2 bg-white border border-gray-300 text-gray-700 font-medium rounded-xl hover:bg-gray-50"
                     >
                       <Users className="w-5 h-5 mr-2" />
-                      {selectedCustomer ? t.changeCustomer : t.selectCustomer}
+                      {selectedCustomer ? "Change Customer" : "Select Customer"}
                     </button>
                   </div>
                 </div>
@@ -1676,7 +1174,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                     >
                       <div className="flex items-center justify-center gap-2">
                         <Upload className="w-5 h-5" />
-                        {t.uploadAudioFile}
+                        Upload Audio File
                       </div>
                     </button>
                     <button
@@ -1689,7 +1187,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                     >
                       <div className="flex items-center justify-center gap-2">
                         <Mic className="w-5 h-5" />
-                        {t.liveRecording}
+                        Live Recording
                       </div>
                     </button>
                   </div>
@@ -1716,10 +1214,10 @@ export default function EnhancedSentimentAnalysisDashboard() {
                           <Upload className="w-10 h-10 text-blue-600" />
                         </div>
                         <h3 className="text-xl font-bold text-gray-800 mb-2">
-                          {t.uploadAudioFile}
+                          Upload Audio File
                         </h3>
                         <p className="text-gray-600 mb-8 max-w-md mx-auto">
-                          {t.dragDropAudio}
+                          Drag & drop your audio file here, or click to browse supported formats
                         </p>
                         
                         <input
@@ -1734,11 +1232,11 @@ export default function EnhancedSentimentAnalysisDashboard() {
                           className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg cursor-pointer transition-all"
                         >
                           <Upload className="w-5 h-5" />
-                          {t.browseFiles}
+                          Browse Files
                         </label>
                         
                         <div className="mt-6 text-sm text-gray-500">
-                          {t.supportedFormats}
+                          Supports: MP3, WAV, WEBM, OGG, M4A, AAC, FLAC (Max 50MB)
                         </div>
                       </div>
 
@@ -1782,12 +1280,12 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         {uploadLoading ? (
                           <>
                             <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white"></div>
-                            {t.analyzingAudio}
+                            Analyzing Audio...
                           </>
                         ) : (
                           <>
                             <Activity className="w-6 h-6" />
-                            {t.analyzeSentiment}
+                            Analyze Sentiment
                           </>
                         )}
                       </button>
@@ -1797,7 +1295,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         <div className="animate-fadeIn">
                           <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl border border-blue-100 p-6">
                             <div className="flex items-center justify-between mb-6">
-                              <h2 className="text-2xl font-bold text-gray-800">{t.analysisResults}</h2>
+                              <h2 className="text-2xl font-bold text-gray-800">Analysis Results</h2>
                               <div className="flex items-center gap-3">
                                 <div className={`p-3 rounded-xl font-bold text-lg ${getSentimentColor(uploadResult.sentiment)}`}>
                                   <div className="flex items-center gap-2">
@@ -1813,11 +1311,11 @@ export default function EnhancedSentimentAnalysisDashboard() {
                             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
                               <div className="flex items-center justify-between mb-4">
                                 <div>
-                                  <p className="text-gray-600">{t.customerName}</p>
+                                  <p className="text-gray-600">Customer Name</p>
                                   <p className="text-xl font-bold text-gray-800">{selectedCustomer?.name}</p>
                                 </div>
                                 <div className="text-right">
-                                  <p className="text-gray-600">{t.confidenceScore}</p>
+                                  <p className="text-gray-600">Confidence Score</p>
                                   <p className="text-3xl font-bold text-blue-600">
                                     {formatConfidence(uploadResult.confidence)}%
                                   </p>
@@ -1841,11 +1339,11 @@ export default function EnhancedSentimentAnalysisDashboard() {
                               
                               <div className="flex justify-between text-sm text-gray-600 mt-6">
                                 <div>
-                                  <p className="font-medium">{t.analysisType}</p>
-                                  <p>{t.voiceSentiment}</p>
+                                  <p className="font-medium">Analysis Type</p>
+                                  <p>Voice Sentiment</p>
                                 </div>
                                 <div className="text-right">
-                                  <p className="font-medium">{t.timestamp}</p>
+                                  <p className="font-medium">Timestamp</p>
                                   <p>{new Date().toLocaleTimeString()}</p>
                                 </div>
                               </div>
@@ -1880,7 +1378,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                               <div className="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-purple-100 to-pink-100 rounded-full flex items-center justify-center">
                                 <Mic className="w-16 h-16 text-purple-400" />
                               </div>
-                              <p className="text-gray-600">{t.readyToRecord}</p>
+                              <p className="text-gray-600">Ready to Record</p>
                             </div>
                           )}
                         </div>
@@ -1908,10 +1406,10 @@ export default function EnhancedSentimentAnalysisDashboard() {
 
                           <div className="text-center">
                             <p className="text-xl font-bold text-gray-800">
-                              {recording ? t.recordingInProgress : t.readyToRecord}
+                              {recording ? "Recording in progress..." : "Ready to Record"}
                             </p>
                             <p className="text-gray-600 mt-2">
-                              {recording ? t.clickToStop : t.clickToStart}
+                              {recording ? "Click to stop and analyze" : "Click microphone to start recording"}
                             </p>
                           </div>
                         </div>
@@ -1923,8 +1421,8 @@ export default function EnhancedSentimentAnalysisDashboard() {
                           <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl border border-purple-100 p-6">
                             <div className="flex items-center justify-between mb-6">
                               <div>
-                                <h3 className="font-bold text-gray-800 text-xl">{t.recordingAnalysisComplete}</h3>
-                                <p className="text-gray-600">{t.voiceSentimentDetected}</p>
+                                <h3 className="font-bold text-gray-800 text-xl">Recording Analysis Complete</h3>
+                                <p className="text-gray-600">Voice sentiment detected from microphone</p>
                               </div>
                               <div className={`p-3 rounded-xl font-bold ${getSentimentColor(micResult.sentiment)}`}>
                                 <div className="flex items-center gap-2">
@@ -1937,11 +1435,11 @@ export default function EnhancedSentimentAnalysisDashboard() {
                             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
                               <div className="flex items-center justify-between mb-4">
                                 <div>
-                                  <p className="text-gray-600">{t.customerName}</p>
+                                  <p className="text-gray-600">Customer Name</p>
                                   <p className="text-xl font-bold text-gray-800">{selectedCustomer?.name}</p>
                                 </div>
                                 <div className="text-right">
-                                  <p className="text-gray-600">{t.confidenceScore}</p>
+                                  <p className="text-gray-600">Confidence Score</p>
                                   <p className="text-3xl font-bold text-purple-600">
                                     {formatConfidence(micResult.confidence)}%
                                   </p>
@@ -1974,23 +1472,23 @@ export default function EnhancedSentimentAnalysisDashboard() {
               <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-800">{t.analysisRecords}</h2>
-                    <p className="text-gray-600 mt-1">{t.completeHistory}</p>
+                    <h2 className="text-2xl font-bold text-gray-800">Analysis Records</h2>
+                    <p className="text-gray-600 mt-1">Complete history of all sentiment analyses</p>
                   </div>
                   <div className="flex items-center space-x-3">
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
                       <input
                         type="text"
-                        placeholder={t.searchRecords}
+                        placeholder="Search records..."
                         className="pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <select className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
-                      <option>{t.allSentiments}</option>
-                      <option>{t.positiveOnly}</option>
-                      <option>{t.negativeOnly}</option>
-                      <option>{t.neutralOnly}</option>
+                      <option>All Sentiments</option>
+                      <option>Positive Only</option>
+                      <option>Negative Only</option>
+                      <option>Neutral Only</option>
                     </select>
                   </div>
                 </div>
@@ -1999,12 +1497,12 @@ export default function EnhancedSentimentAnalysisDashboard() {
                   <table className="w-full">
                     <thead className="bg-gray-50">
                       <tr>
-                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.customerName}</th>
-                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.dateTime}</th>
-                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.method}</th>
-                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.sentimentDetected}</th>
-                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.confidenceScore}</th>
-                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">{t.actions}</th>
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">Customer Name</th>
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">Date & Time</th>
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">Method</th>
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">Sentiment Detected</th>
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">Confidence Score</th>
+                        <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-200">
@@ -2012,8 +1510,8 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         <tr>
                           <td colSpan="6" className="px-6 py-12 text-center">
                             <FileAudio className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                            <h3 className="text-lg font-medium text-gray-600 mb-2">{t.noAnalysisRecords}</h3>
-                            <p className="text-gray-500">{t.startAnalyzing}</p>
+                            <h3 className="text-lg font-medium text-gray-600 mb-2">No analysis records yet</h3>
+                            <p className="text-gray-500">Start analyzing audio to see records here</p>
                           </td>
                         </tr>
                       ) : (
@@ -2025,7 +1523,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                                   <User className="w-4 h-4 text-blue-600" />
                                 </div>
                                 <span className="font-medium text-gray-800">
-                                  {item.customerName || t.unknownCustomer}
+                                  {item.customerName || "Unknown Customer"}
                                 </span>
                               </div>
                             </td>
@@ -2035,12 +1533,12 @@ export default function EnhancedSentimentAnalysisDashboard() {
                                 {item.file?.includes('mic') ? (
                                   <>
                                     <Mic className="w-3 h-3 mr-2" />
-                                    {t.recording}
+                                    Recording
                                   </>
                                 ) : (
                                   <>
                                     <Upload className="w-3 h-3 mr-2" />
-                                    {t.upload}
+                                    Upload
                                   </>
                                 )}
                               </div>
@@ -2097,11 +1595,11 @@ export default function EnhancedSentimentAnalysisDashboard() {
                 {history.length > 0 && (
                   <div className="flex items-center justify-between mt-6">
                     <div className="text-sm text-gray-600">
-                      {t.showingRecords} {Math.min(history.length, 10)} {t.ofRecords} {history.length} {t.records}
+                      Showing {Math.min(history.length, 10)} of {history.length} records
                     </div>
                     <div className="flex items-center space-x-2">
                       <button className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-                        {t.previous}
+                        Previous
                       </button>
                       <button className="px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:shadow-lg">
                         1
@@ -2110,7 +1608,7 @@ export default function EnhancedSentimentAnalysisDashboard() {
                         2
                       </button>
                       <button className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-                        {t.next}
+                        Next
                       </button>
                     </div>
                   </div>
